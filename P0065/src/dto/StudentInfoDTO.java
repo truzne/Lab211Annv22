@@ -11,12 +11,12 @@ public class StudentInfoDTO {
     private final String type;
 
     // Tao thong tin hoc sinh da xep loai
-    public StudentInfoDTO(String initialName, String initialClasses, double initialAverage,
-            String initialType) {
-        this.name = initialName;
-        this.classes = initialClasses;
-        this.average = initialAverage;
-        this.type = initialType;
+    public StudentInfoDTO(String name, String classes, double average,
+            String type) {
+        this.name = name;
+        this.classes = classes;
+        this.average = average;
+        this.type = type;
     }
 
     public String getName() {

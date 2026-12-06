@@ -17,13 +17,13 @@ public class Student {
     private StudentType type;
 
     // Tao hoc sinh tu du lieu nhap; average va type de trong cho den khi xep loai
-    public Student(String initialName, String initialClasses, double initialMaths,
-            double initialChemistry, double initialPhysics) {
-        this.name = initialName;
-        this.classes = initialClasses;
-        this.maths = initialMaths;
-        this.chemistry = initialChemistry;
-        this.physics = initialPhysics;
+    public Student(String name, String classes, double maths,
+            double chemistry, double physics) {
+        this.name = name;
+        this.classes = classes;
+        this.maths = maths;
+        this.chemistry = chemistry;
+        this.physics = physics;
     }
 
     public String getName() {
@@ -50,15 +50,15 @@ public class Student {
         return average;
     }
 
-    public void setAverage(double newAverage) {
-        this.average = newAverage;
-    }
-
     public StudentType getType() {
         return type;
     }
 
-    public void setType(StudentType newType) {
-        this.type = newType;
+    public void setAverage(double average) {
+        this.average = average;
+    }
+
+    public void setType(StudentType type) {
+        this.type = type;
     }
 }

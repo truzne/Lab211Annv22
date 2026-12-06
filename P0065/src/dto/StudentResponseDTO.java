@@ -23,23 +23,23 @@ public class StudentResponseDTO {
         return message;
     }
 
-    public void setMessage(String newMessage) {
-        this.message = newMessage;
+    public void setMessage(String message) {
+        this.message = message;
     }
 
     public List<StudentInfoDTO> getStudentInfoList() {
         return studentInfoList;
     }
 
-    public void setStudentInfoList(List<StudentInfoDTO> newInfoList) {
-        this.studentInfoList = newInfoList;
+    public void setStudentInfoList(List<StudentInfoDTO> studentInfoList) {
+        this.studentInfoList = studentInfoList;
     }
 
     public HashMap<String, Double> getPercentMap() {
         return percentMap;
     }
 
-    public void setPercentMap(HashMap<String, Double> newPercentMap) {
-        this.percentMap = newPercentMap;
+    public void setPercentMap(HashMap<String, Double> percentMap) {
+        this.percentMap = percentMap;
     }
 }

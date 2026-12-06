@@ -15,8 +15,8 @@ public class StudentView {
 
     private StudentResponseDTO responseDTO;
 
-    public void setResponseDTO(StudentResponseDTO newResponseDTO) {
-        this.responseDTO = newResponseDTO;
+    public void setResponseDTO(StudentResponseDTO responseDTO) {
+        this.responseDTO = responseDTO;
     }
 
     // In thong bao (neu co), thong tin tung hoc sinh va thong ke % (neu co)
