@@ -1,54 +1,42 @@
 package view;
 
 import constants.Message;
-import model.EastAsiaCountries;
+import dto.CountryResponseDTO;
 
 /**
- * View (tang hien thi) - mui ten "Response" tra ket qua ve cho User.
- * Trach nhiem duy nhat (SRP): nhan du lieu Controller gui sang, in tieu de
- * bang va nho tung quoc gia tu in dong cua minh (display()).
- * Khong goi Service/Repository, khong xu ly nghiep vu, khong doc ban phim.
+ * View: nhan ResponseDTO tu Controller qua thuoc tinh va in ra man hinh.
  */
 public class CountryView {
 
-    // Cac quoc gia can hien thi (Controller gan vao)
-    private EastAsiaCountries[] countries;
-    // Thong bao can hien thi, thuong la loi (Controller gan vao)
-    private String message;
+    // Du lieu can hien thi (Controller gan vao)
+    private CountryResponseDTO responseDTO;
 
     /**
-     * Nhan danh sach quoc gia tu Controller.
+     * Nhan ResponseDTO tu Controller.
      *
-     * @param countries cac quoc gia can hien thi
+     * @param newResponseDTO ket qua can hien thi
      */
-    public void setCountries(EastAsiaCountries[] countries) {
-        this.countries = countries;
+    public void setResponseDTO(CountryResponseDTO newResponseDTO) {
+        this.responseDTO = newResponseDTO;
     }
 
     /**
-     * Nhan thong bao tu Controller.
-     *
-     * @param message noi dung thong bao
+     * In thong bao (neu co) va bang quoc gia (neu co) ra man hinh.
      */
-    public void setMessage(String message) {
-        this.message = message;
-    }
-
-    /**
-     * In tieu de bang roi in tung quoc gia mot dong.
-     */
-    public void displayCountries() {
-        System.out.print(Message.TABLE_HEADER);
-        // Moi quoc gia tu in dong cua minh bang display()
-        for (EastAsiaCountries country : countries) {
-            country.display();
+    public void display() {
+        // Co thong bao (loi) -> in ra
+        if (responseDTO.getMessage() != null) {
+            System.out.println(responseDTO.getMessage());
         }
-    }
 
-    /**
-     * In thong bao ra man hinh.
-     */
-    public void displayMessage() {
-        System.out.println(message);
+        // Co quoc gia -> in tieu de bang roi tung dong
+        if (!responseDTO.getCountryInfoList().isEmpty()) {
+            System.out.println(Message.TABLE_HEADER);
+
+            // In tung dong thong tin quoc gia
+            for (String countryInfo : responseDTO.getCountryInfoList()) {
+                System.out.println(countryInfo);
+            }
+        }
     }
 }

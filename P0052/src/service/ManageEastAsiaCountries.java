@@ -2,95 +2,143 @@ package service;
 
 import constants.Constants;
 import constants.Message;
+import dto.CountryRequestDTO;
+import dto.CountryResponseDTO;
+import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import model.EastAsiaCountries;
 import repository.CountryRepository;
 
 /**
- * Service (tang nghiep vu) quan ly cac quoc gia Dong A - phan "Model" trong
- * so do MVC cung voi Repository va Entity. Ten lop va 4 ten ham theo dung de P0052.
- * Trach nhiem duy nhat (SRP): xu ly quy tac nghiep vu (dien tich > 0, toi da
- * 11 quoc gia, khong tim thay, danh sach rong) va sap xep.
- * Khong doc ban phim, khong in ra man hinh: loi duoc nem bang Exception
- * de Controller chuyen sang View.
+ * Service quan ly quoc gia Dong A (ten lop va 4 ten ham theo de P0052).
+ * Xu ly nghiep vu, tim kiem, sap xep va doi qua lai giua DTO va Model.
  */
 public class ManageEastAsiaCountries {
 
-    // Repository dung de truy xuat du lieu quoc gia
+    // Repository luu quoc gia
     private final CountryRepository countryRepository;
 
     /**
-     * Khoi tao Service cung Repository cua no.
+     * Tao Service cung Repository cua no.
      */
     public ManageEastAsiaCountries() {
-        countryRepository = new CountryRepository();
+        this.countryRepository = new CountryRepository();
     }
 
     /**
-     * Them thong tin mot quoc gia sau khi kiem tra quy tac nghiep vu.
+     * Chuc nang 1: them mot quoc gia sau khi kiem tra nghiep vu.
      *
-     * @param country thong tin quoc gia nguoi dung nhap
-     * @throws Exception neu dien tich khong lon hon 0 hoac danh sach da du 11 quoc gia
+     * @param request thong tin quoc gia nguoi dung nhap
+     * @throws Exception neu dien tich khong lon hon 0 hoac da du so quoc gia toi da
      */
-    public void addCountryInformation(EastAsiaCountries country) throws Exception {
-        // Quy tac nghiep vu: tong dien tich phai lon hon 0
-        if (!(country.getTotalArea() > 0)) {
+    public void addCountryInformation(CountryRequestDTO request) throws Exception {
+        // Dien tich phai lon hon 0 (so sanh dang nay cung loai bo NaN)
+        if (!(request.getTotalArea() > 0)) {
             throw new Exception(Message.ERROR_AREA_POSITIVE);
         }
-        // Quy tac nghiep vu: de bai chi quan ly toi da 11 quoc gia
-        if (countryRepository.count() >= Constants.MAX_COUNTRIES) {
-            throw new Exception(String.format(Message.ERROR_LIST_FULL, Constants.MAX_COUNTRIES));
+
+        // Da du so quoc gia toi da cua de bai
+        if (countryRepository.findAll().size() >= Constants.MAX_COUNTRY) {
+            throw new Exception(String.format(Message.ERROR_LIST_FULL, Constants.MAX_COUNTRY));
         }
-        countryRepository.save(country);
+
+        countryRepository.save(convertToEntity(request));
     }
 
     /**
-     * Lay quoc gia vua duoc nhap gan nhat.
+     * Chuc nang 2: lay quoc gia vua nhap gan nhat.
      *
-     * @return quoc gia nhap gan nhat
+     * @return ResponseDTO chua thong tin quoc gia do
      * @throws Exception neu chua nhap quoc gia nao
      */
-    public EastAsiaCountries getRecentlyEnteredInformation() throws Exception {
-        EastAsiaCountries country = countryRepository.findLast();
-        // Chua co du lieu -> bao loi de Controller chuyen sang View
-        if (country == null) {
-            throw new Exception(Message.ERROR_EMPTY_LIST);
-        }
-        return country;
-    }
-
-    /**
-     * Tim quoc gia theo ten (chua tu khoa, khong phan biet hoa/thuong).
-     *
-     * @param name ten quoc gia nguoi dung nhap de tim
-     * @return mang cac quoc gia khop
-     * @throws Exception neu khong tim thay quoc gia nao
-     */
-    public EastAsiaCountries[] searchInformationByName(String name) throws Exception {
-        List<EastAsiaCountries> foundList = countryRepository.findByNameContaining(name);
-        // Khong co ket qua -> bao loi de Controller chuyen sang View
-        if (foundList.isEmpty()) {
-            throw new Exception(Message.ERROR_NOT_FOUND);
-        }
-        return foundList.toArray(new EastAsiaCountries[0]);
-    }
-
-    /**
-     * Sap xep cac quoc gia theo ten tang dan (khong phan biet hoa/thuong).
-     *
-     * @return mang quoc gia da sap xep (kho goc giu nguyen thu tu nhap)
-     * @throws Exception neu chua nhap quoc gia nao
-     */
-    public EastAsiaCountries[] sortInformationByAscendingOrder() throws Exception {
-        // findAll() tra ve ban sao nen sap xep o day khong doi thu tu trong kho
+    public CountryResponseDTO getRecentlyEnteredInformation() throws Exception {
         List<EastAsiaCountries> countryList = countryRepository.findAll();
-        // Chua co du lieu -> bao loi de Controller chuyen sang View
+        List<EastAsiaCountries> recentList = new ArrayList<>();
+
+        // Chua co du lieu -> bao loi
         if (countryList.isEmpty()) {
             throw new Exception(Message.ERROR_EMPTY_LIST);
         }
+
+        recentList.add(countryList.get(countryList.size() - 1));
+        return convertToResponse(recentList);
+    }
+
+    /**
+     * Chuc nang 3: tim quoc gia co ten chua tu khoa (khong phan biet hoa/thuong).
+     *
+     * @param name tu khoa ten nguoi dung nhap
+     * @return ResponseDTO chua cac quoc gia khop
+     * @throws Exception neu khong tim thay quoc gia nao
+     */
+    public CountryResponseDTO searchInformationByName(String name) throws Exception {
+        List<EastAsiaCountries> foundList = new ArrayList<>();
+        String lowerName = name.toLowerCase();
+
+        // Duyet tung quoc gia trong kho
+        for (EastAsiaCountries country : countryRepository.findAll()) {
+            // Ten chua tu khoa -> dua vao ket qua
+            if (country.getCountryName().toLowerCase().contains(lowerName)) {
+                foundList.add(country);
+            }
+        }
+
+        // Khong co ket qua -> bao loi
+        if (foundList.isEmpty()) {
+            throw new Exception(Message.ERROR_NOT_FOUND);
+        }
+
+        return convertToResponse(foundList);
+    }
+
+    /**
+     * Chuc nang 4: sap xep quoc gia theo ten tang dan (khong phan biet hoa/thuong).
+     *
+     * @return ResponseDTO chua cac quoc gia da sap xep
+     * @throws Exception neu chua nhap quoc gia nao
+     */
+    public CountryResponseDTO sortInformationByAscendingOrder() throws Exception {
+        List<EastAsiaCountries> countryList = countryRepository.findAll();
+
+        // Chua co du lieu -> bao loi
+        if (countryList.isEmpty()) {
+            throw new Exception(Message.ERROR_EMPTY_LIST);
+        }
+
+        // Sap xep ban sao nen thu tu trong kho khong doi
         countryList.sort(Comparator.comparing(EastAsiaCountries::getCountryName,
                 String.CASE_INSENSITIVE_ORDER));
-        return countryList.toArray(new EastAsiaCountries[0]);
+        return convertToResponse(countryList);
+    }
+
+    /**
+     * Doi RequestDTO thanh Entity de luu kho.
+     *
+     * @param request du lieu nguoi dung nhap
+     * @return quoc gia tuong ung
+     */
+    private EastAsiaCountries convertToEntity(CountryRequestDTO request) {
+        return new EastAsiaCountries(request.getCountryCode(), request.getCountryName(),
+                request.getTotalArea(), request.getCountryTerrain());
+    }
+
+    /**
+     * Doi danh sach Entity thanh ResponseDTO (moi quoc gia tu tao dong thong tin).
+     *
+     * @param countryList cac quoc gia can hien thi
+     * @return ResponseDTO chua cac dong thong tin
+     */
+    private CountryResponseDTO convertToResponse(List<EastAsiaCountries> countryList) {
+        CountryResponseDTO response = new CountryResponseDTO();
+        List<String> countryInfoList = new ArrayList<>();
+
+        // Moi quoc gia tao dong thong tin bang display()
+        for (EastAsiaCountries country : countryList) {
+            countryInfoList.add(country.display());
+        }
+
+        response.setCountryInfoList(countryInfoList);
+        return response;
     }
 }

@@ -3,38 +3,37 @@ package model;
 import constants.Message;
 
 /**
- * Entity (thuc the) quoc gia - lop cha cua EastAsiaCountries.
- * Trach nhiem duy nhat (SRP): giu thong tin chung cua mot quoc gia
- * (ma, ten, tong dien tich) va tu in ra mot dong cua minh.
- * Luu y: ham display() nam o Model vi de bai P0052 bat buoc; View chi goi
- * ham nay, khong tu dinh dang dong. Model khong validate, khong chua nghiep vu.
+ * Entity quoc gia (lop cha): ma, ten, tong dien tich.
+ * display() chi TRA VE chuoi de View in, Model khong tu in ra man hinh.
  */
 public class Country {
 
     // Ma quoc gia
     protected String countryCode;
+
     // Ten quoc gia
     protected String countryName;
+
     // Tong dien tich
     protected float totalArea;
 
     /**
-     * Constructor khong tham so (chuan JavaBean).
+     * Tao quoc gia rong (chuan JavaBean).
      */
     public Country() {
     }
 
     /**
-     * Constructor day du tham so.
+     * Tao quoc gia day du thong tin.
      *
-     * @param countryCode ma quoc gia
-     * @param countryName ten quoc gia
-     * @param totalArea   tong dien tich
+     * @param initialCode ma quoc gia
+     * @param initialName ten quoc gia
+     * @param initialArea tong dien tich
      */
-    public Country(String countryCode, String countryName, float totalArea) {
-        this.countryCode = countryCode;
-        this.countryName = countryName;
-        this.totalArea = totalArea;
+    public Country(String initialCode, String initialName, float initialArea) {
+        this.countryCode = initialCode;
+        this.countryName = initialName;
+        this.totalArea = initialArea;
     }
 
     /**
@@ -49,10 +48,10 @@ public class Country {
     /**
      * Gan ma quoc gia.
      *
-     * @param countryCode ma quoc gia moi
+     * @param newCode ma quoc gia moi
      */
-    public void setCountryCode(String countryCode) {
-        this.countryCode = countryCode;
+    public void setCountryCode(String newCode) {
+        this.countryCode = newCode;
     }
 
     /**
@@ -67,10 +66,10 @@ public class Country {
     /**
      * Gan ten quoc gia.
      *
-     * @param countryName ten quoc gia moi
+     * @param newName ten quoc gia moi
      */
-    public void setCountryName(String countryName) {
-        this.countryName = countryName;
+    public void setCountryName(String newName) {
+        this.countryName = newName;
     }
 
     /**
@@ -85,16 +84,18 @@ public class Country {
     /**
      * Gan tong dien tich.
      *
-     * @param totalArea tong dien tich moi
+     * @param newArea tong dien tich moi
      */
-    public void setTotalArea(float totalArea) {
-        this.totalArea = totalArea;
+    public void setTotalArea(float newArea) {
+        this.totalArea = newArea;
     }
 
     /**
-     * Hien thi thong tin cua mot quoc gia tren mot dong (ma, ten, dien tich).
+     * Tao chuoi thong tin cua mot quoc gia (ma, ten, dien tich).
+     *
+     * @return dong thong tin de View in ra
      */
-    public void display() {
-        System.out.printf(Message.ROW_FORMAT_COUNTRY, countryCode, countryName, totalArea);
+    public String display() {
+        return String.format(Message.ROW_FORMAT_COUNTRY, countryCode, countryName, totalArea);
     }
 }

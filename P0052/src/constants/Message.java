@@ -1,19 +1,17 @@
 package constants;
 
 /**
- * Lop chua TAT CA chuoi hien thi cho nguoi dung (menu, loi nhac, thong bao
- * loi, dinh dang bang).
- * Trach nhiem duy nhat (SRP): quan ly noi dung chu, khong chua logic.
+ * Chua tat ca chuoi hien thi: menu, loi nhac, thong bao loi, dinh dang dong.
  */
 public final class Message {
 
     /**
-     * Constructor private: ngan tao doi tuong vi lop chi chua hang so static.
+     * Ngan tao doi tuong vi lop chi chua hang so static.
      */
     private Message() {
     }
 
-    // ===== Menu =====
+    // Menu
     public static final String MENU = """
                                            MENU
             ==========================================================================
@@ -25,28 +23,30 @@ public final class Message {
             ==========================================================================
             """;
     public static final String ENTER_CHOICE = "Enter your choice : ";
+    public static final String MENU_PROMPT = MENU + ENTER_CHOICE;
 
-    // ===== Loi nhac nhap lieu (prompt) =====
+    // Loi nhac nhap lieu
     public static final String ENTER_CODE = "Enter code of country: ";
     public static final String ENTER_NAME = "Enter name of country: ";
     public static final String ENTER_AREA = "Enter total Area: ";
     public static final String ENTER_TERRAIN = "Enter terrain of country: ";
     public static final String ENTER_SEARCH_NAME = "Enter the name you want to search for: ";
 
-    // ===== Thong bao loi nhap lieu (dung o tang utils) =====
+    // Thong bao loi nhap lieu (tang utils)
     public static final String ERROR_EMPTY = "Input must not be empty!";
     public static final String ERROR_NOT_NUMBER = "Please input a number!";
     public static final String ERROR_INT_RANGE = "Please input an integer in range [%d, %d]!";
     public static final String ERROR_AREA_POSITIVE = "Total area must be greater than 0!";
 
-    // ===== Thong bao loi nghiep vu (dung o tang service) =====
-    public static final String ERROR_LIST_FULL = "The list is full, cannot add more than %d countries!";
+    // Thong bao loi nghiep vu (tang service)
+    public static final String ERROR_LIST_FULL
+            = "The list is full, cannot add more than %d countries!";
     public static final String ERROR_EMPTY_LIST = "No country has been entered yet!";
     public static final String ERROR_NOT_FOUND = "No country found!";
 
-    // ===== Dinh dang bang hien thi (dung o model.display() va view) =====
-    public static final String ROW_FORMAT_COUNTRY = "%-16s%-16s%-16s%n";
-    public static final String ROW_FORMAT_EAST_ASIA = "%-16s%-16s%-16s%-16s%n";
+    // Dinh dang dong va tieu de bang (model.display() va view)
+    public static final String ROW_FORMAT_COUNTRY = "%-16s%-16s%-16s";
+    public static final String ROW_FORMAT_EAST_ASIA = "%-16s%-16s%-16s%-16s";
     public static final String TABLE_HEADER = String.format(ROW_FORMAT_EAST_ASIA,
             "ID", "Name", "Total Area", "Terrain");
 }

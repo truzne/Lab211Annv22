@@ -3,9 +3,7 @@ package model;
 import constants.Message;
 
 /**
- * Entity quoc gia Dong A - ke thua Country, them thuoc tinh dia hinh.
- * Trach nhiem duy nhat (SRP): giu thong tin cua mot quoc gia Dong A
- * va tu in ra mot dong day du (ma, ten, dien tich, dia hinh).
+ * Entity quoc gia Dong A: ke thua Country, them dia hinh.
  */
 public class EastAsiaCountries extends Country {
 
@@ -13,17 +11,17 @@ public class EastAsiaCountries extends Country {
     private String countryTerrain;
 
     /**
-     * Constructor day du tham so: goi constructor lop cha cho 3 thuoc tinh chung.
+     * Tao quoc gia Dong A, goi constructor lop cha cho 3 thuoc tinh chung.
      *
-     * @param countryCode    ma quoc gia
-     * @param countryName    ten quoc gia
-     * @param totalArea      tong dien tich
-     * @param countryTerrain dia hinh
+     * @param initialCode    ma quoc gia
+     * @param initialName    ten quoc gia
+     * @param initialArea    tong dien tich
+     * @param initialTerrain dia hinh
      */
-    public EastAsiaCountries(String countryCode, String countryName, float totalArea,
-            String countryTerrain) {
-        super(countryCode, countryName, totalArea);
-        this.countryTerrain = countryTerrain;
+    public EastAsiaCountries(String initialCode, String initialName, float initialArea,
+            String initialTerrain) {
+        super(initialCode, initialName, initialArea);
+        this.countryTerrain = initialTerrain;
     }
 
     /**
@@ -38,18 +36,20 @@ public class EastAsiaCountries extends Country {
     /**
      * Gan dia hinh.
      *
-     * @param countryTerrain dia hinh moi
+     * @param newTerrain dia hinh moi
      */
-    public void setCountryTerrain(String countryTerrain) {
-        this.countryTerrain = countryTerrain;
+    public void setCountryTerrain(String newTerrain) {
+        this.countryTerrain = newTerrain;
     }
 
     /**
-     * Ghi de display() cua lop cha: in them cot dia hinh.
+     * Ghi de display() cua lop cha: them cot dia hinh.
+     *
+     * @return dong thong tin day du de View in ra
      */
     @Override
-    public void display() {
-        System.out.printf(Message.ROW_FORMAT_EAST_ASIA,
+    public String display() {
+        return String.format(Message.ROW_FORMAT_EAST_ASIA,
                 countryCode, countryName, totalArea, countryTerrain);
     }
 }

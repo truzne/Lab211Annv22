@@ -3,31 +3,35 @@ package main;
 import constants.Constants;
 import constants.Message;
 import controller.CountryController;
-import model.EastAsiaCountries;
+import dto.CountryRequestDTO;
 import utils.InputHelper;
 
 /**
- * Diem khoi dau chuong trinh - mui ten "Request" tu User toi Controller.
- * Trach nhiem duy nhat (SRP): hien menu, thu thap du lieu nguoi dung
- * (qua InputHelper), tao doi tuong EastAsiaCountries (dung kieu tham so
- * ma de P0052 quy dinh cho addCountryInformation) roi chuyen cho Controller.
- * Khong xu ly nghiep vu, khong goi Service/Repository, khong in ket qua.
+ * Diem khoi dau: nhap du lieu (qua Utils), dong goi DTO roi chuyen cho Controller.
  */
-public class Main {
+public final class Main {
 
     /**
-     * Ham main: chay vong lap menu den khi nguoi dung chon thoat.
+     * Ngan tao doi tuong vi lop chi chua ham static.
+     */
+    private Main() {
+    }
+
+    /**
+     * Chay vong lap menu den khi nguoi dung chon thoat.
      *
      * @param args tham so dong lenh (khong dung)
      */
     public static void main(String[] args) {
         CountryController controller = new CountryController();
-        int choice;
-        // Vong lap menu: lap lai den khi nguoi dung chon Exit
+        int choice = 0;
+
+        // Lap menu den khi chon Exit
         do {
-            choice = InputHelper.inputInt(Message.MENU + Message.ENTER_CHOICE,
+            choice = InputHelper.inputInt(Message.MENU_PROMPT,
                     Constants.MENU_INPUT, Constants.MENU_EXIT);
-            // Re nhanh theo lua chon, moi nhanh chi gom: nhap -> goi Controller
+
+            // Moi lua chon la mot luong xu ly, chi goi View 1 lan
             switch (choice) {
                 case Constants.MENU_INPUT:
                     controller.addCountry(inputCountry());
@@ -36,41 +40,31 @@ public class Main {
                     controller.displayRecentCountry();
                     break;
                 case Constants.MENU_SEARCH:
-                    controller.searchByName(inputSearchName());
+                    controller.searchByName(InputHelper.inputString(Message.ENTER_SEARCH_NAME));
                     break;
                 case Constants.MENU_SORT:
                     controller.displaySortedCountries();
                     break;
                 default:
-                    // MENU_EXIT: khong lam gi, dieu kien while se ket thuc vong lap
+                    // Exit: khong lam gi, dieu kien while se dung vong lap
                     break;
             }
         } while (choice != Constants.MENU_EXIT);
     }
 
     /**
-     * Thu thap thong tin mot quoc gia (ma, ten, dien tich, dia hinh).
+     * Nhap thong tin mot quoc gia va dong goi thanh RequestDTO.
      *
-     * @return doi tuong quoc gia chua du lieu da hop le dinh dang
+     * @return RequestDTO chua du lieu da hop le
      */
-    private static EastAsiaCountries inputCountry() {
-        String code = InputHelper.inputString(Message.ENTER_CODE,
-                Constants.REGEX_ANY, Message.ERROR_EMPTY);
-        String name = InputHelper.inputString(Message.ENTER_NAME,
-                Constants.REGEX_ANY, Message.ERROR_EMPTY);
-        float totalArea = InputHelper.inputPositiveFloat(Message.ENTER_AREA);
-        String terrain = InputHelper.inputString(Message.ENTER_TERRAIN,
-                Constants.REGEX_ANY, Message.ERROR_EMPTY);
-        return new EastAsiaCountries(code, name, totalArea, terrain);
-    }
+    private static CountryRequestDTO inputCountry() {
+        CountryRequestDTO request = new CountryRequestDTO();
 
-    /**
-     * Thu thap ten quoc gia can tim.
-     *
-     * @return ten khong rong
-     */
-    private static String inputSearchName() {
-        return InputHelper.inputString(Message.ENTER_SEARCH_NAME,
-                Constants.REGEX_ANY, Message.ERROR_EMPTY);
+        request.setCountryCode(InputHelper.inputString(Message.ENTER_CODE));
+        request.setCountryName(InputHelper.inputString(Message.ENTER_NAME));
+        request.setTotalArea(InputHelper.inputPositiveFloat(Message.ENTER_AREA));
+        request.setCountryTerrain(InputHelper.inputString(Message.ENTER_TERRAIN));
+
+        return request;
     }
 }

@@ -1,89 +1,101 @@
 package controller;
 
-import model.EastAsiaCountries;
+import dto.CountryRequestDTO;
+import dto.CountryResponseDTO;
 import service.ManageEastAsiaCountries;
 import view.CountryView;
 
 /**
- * Controller (tang dieu phoi) trong mo hinh MVC.
- * Trach nhiem duy nhat (SRP): nhan Request tu Main -> goi Service (Model)
- * lay ket qua -> gui du lieu hoac loi sang View de hien thi.
- * Khong chua quy tac nghiep vu, khong doc ban phim, khong tu in ra man hinh.
+ * Controller: nhan DTO tu Main, goi Service, gui ket qua sang View (goi View 1 lan moi luong).
  */
 public class CountryController {
 
-    // Tang Model: xu ly nghiep vu
+    // Service xu ly nghiep vu
     private final ManageEastAsiaCountries manageService;
-    // Tang View: hien thi ket qua
+
+    // View hien thi ket qua
     private final CountryView countryView;
 
     /**
-     * Khoi tao Controller cung Service va View no dieu phoi.
+     * Tao Controller cung Service va View.
      */
     public CountryController() {
-        manageService = new ManageEastAsiaCountries();
-        countryView = new CountryView();
+        this.manageService = new ManageEastAsiaCountries();
+        this.countryView = new CountryView();
     }
 
     /**
-     * Dieu phoi chuc nang 1: them thong tin mot quoc gia.
-     * Them thanh cong thi khong in gi, chi in thong bao khi bi tu choi.
+     * Luong 1: them quoc gia. Thanh cong thi khong in gi, loi thi hien thong bao.
      *
-     * @param country thong tin quoc gia nguoi dung da nhap
+     * @param request thong tin quoc gia nguoi dung nhap
      */
-    public void addCountry(EastAsiaCountries country) {
+    public void addCountry(CountryRequestDTO request) {
+        CountryResponseDTO response = new CountryResponseDTO();
+
+        // Thu them quoc gia
         try {
-            manageService.addCountryInformation(country);
+            manageService.addCountryInformation(request);
         } catch (Exception e) {
-            // Vi pham nghiep vu -> gui thong bao loi sang View
-            countryView.setMessage(e.getMessage());
-            countryView.displayMessage();
+            // Vi pham nghiep vu -> gui loi sang View
+            response.setMessage(e.getMessage());
+            countryView.setResponseDTO(response);
+            countryView.display();
         }
     }
 
     /**
-     * Dieu phoi chuc nang 2: hien thi quoc gia vua nhap gan nhat.
+     * Luong 2: hien thi quoc gia vua nhap gan nhat.
      */
     public void displayRecentCountry() {
+        CountryResponseDTO response = new CountryResponseDTO();
+
+        // Thu lay quoc gia gan nhat
         try {
-            // Gom 1 quoc gia vao mang de View hien thi dung cung ham
-            countryView.setCountries(
-                    new EastAsiaCountries[]{manageService.getRecentlyEnteredInformation()});
-            countryView.displayCountries();
+            response = manageService.getRecentlyEnteredInformation();
         } catch (Exception e) {
-            // Chua co du lieu -> gui thong bao loi sang View
-            countryView.setMessage(e.getMessage());
-            countryView.displayMessage();
+            // Chua co du lieu -> dung loi lam ket qua
+            response.setMessage(e.getMessage());
         }
+
+        countryView.setResponseDTO(response);
+        countryView.display();
     }
 
     /**
-     * Dieu phoi chuc nang 3: tim quoc gia theo ten.
+     * Luong 3: tim quoc gia theo ten.
      *
-     * @param name ten quoc gia nguoi dung nhap de tim
+     * @param name tu khoa ten nguoi dung nhap
      */
     public void searchByName(String name) {
+        CountryResponseDTO response = new CountryResponseDTO();
+
+        // Thu tim quoc gia
         try {
-            countryView.setCountries(manageService.searchInformationByName(name));
-            countryView.displayCountries();
+            response = manageService.searchInformationByName(name);
         } catch (Exception e) {
-            // Khong tim thay -> gui thong bao loi sang View
-            countryView.setMessage(e.getMessage());
-            countryView.displayMessage();
+            // Khong tim thay -> dung loi lam ket qua
+            response.setMessage(e.getMessage());
         }
+
+        countryView.setResponseDTO(response);
+        countryView.display();
     }
 
     /**
-     * Dieu phoi chuc nang 4: hien thi quoc gia sap xep theo ten tang dan.
+     * Luong 4: hien thi quoc gia sap xep theo ten tang dan.
      */
     public void displaySortedCountries() {
+        CountryResponseDTO response = new CountryResponseDTO();
+
+        // Thu lay danh sach da sap xep
         try {
-            countryView.setCountries(manageService.sortInformationByAscendingOrder());
-            countryView.displayCountries();
+            response = manageService.sortInformationByAscendingOrder();
         } catch (Exception e) {
-            // Chua co du lieu -> gui thong bao loi sang View
-            countryView.setMessage(e.getMessage());
-            countryView.displayMessage();
+            // Chua co du lieu -> dung loi lam ket qua
+            response.setMessage(e.getMessage());
         }
+
+        countryView.setResponseDTO(response);
+        countryView.display();
     }
 }

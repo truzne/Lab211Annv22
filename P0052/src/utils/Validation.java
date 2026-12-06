@@ -3,62 +3,59 @@ package utils;
 import constants.Message;
 
 /**
- * Lop tien ich kiem tra DINH DANG du lieu nhap (chuoi rong, regex, so).
- * Trach nhiem duy nhat (SRP): nhan chuoi -> tra ve gia tri hop le hoac nem loi.
- * Ham "thuan": khong doc ban phim, khong in ra man hinh, khong biet nghiep vu.
+ * Kiem tra dinh dang du lieu nhap: hop le thi tra ve gia tri, sai thi nem Exception.
  */
 public final class Validation {
 
     /**
-     * Constructor private: ngan tao doi tuong vi lop chi chua ham static.
+     * Ngan tao doi tuong vi lop chi chua ham static.
      */
     private Validation() {
     }
 
     /**
-     * Kiem tra chuoi khong rong va khop regex.
+     * Kiem tra chuoi khong rong.
      *
-     * @param input        chuoi nguoi dung nhap
-     * @param regex        mau regex can khop
-     * @param errorMessage thong bao loi neu khong khop regex
-     * @return chuoi da trim neu hop le
-     * @throws Exception neu chuoi rong hoac khong khop regex
+     * @param input chuoi nguoi dung nhap
+     * @return chuoi da trim
+     * @throws Exception neu chuoi null hoac chi gom khoang trang
      */
-    public static String checkString(String input, String regex, String errorMessage)
-            throws Exception {
-        // Chuoi null hoac chi gom khoang trang -> loi rong
-        if (input == null || input.trim().isEmpty()) {
+    public static String checkNotEmpty(String input) throws Exception {
+        String value = (input == null) ? "" : input.trim();
+
+        // Chuoi rong -> bao loi
+        if (value.isEmpty()) {
             throw new Exception(Message.ERROR_EMPTY);
         }
-        String value = input.trim();
-        // Khong khop mau regex -> loi dinh dang
-        if (!value.matches(regex)) {
-            throw new Exception(errorMessage);
-        }
+
         return value;
     }
 
     /**
-     * Kiem tra chuoi la so nguyen nam trong khoang [min, max].
+     * Kiem tra chuoi la so nguyen trong khoang [min, max].
      *
      * @param input chuoi nguoi dung nhap
-     * @param min   gia tri nho nhat cho phep
-     * @param max   gia tri lon nhat cho phep
+     * @param min   gia tri nho nhat
+     * @param max   gia tri lon nhat
      * @return so nguyen hop le
-     * @throws Exception neu khong phai so hoac nam ngoai khoang
+     * @throws Exception neu khong phai so hoac ngoai khoang
      */
     public static int checkInt(String input, int min, int max) throws Exception {
-        int value;
+        int value = 0;
+
+        // Thu doi chuoi sang so nguyen
         try {
             value = Integer.parseInt(input.trim());
         } catch (NumberFormatException e) {
-            // Khong chuyen duoc sang so -> loi khong phai so
+            // Khong phai so -> bao loi
             throw new Exception(Message.ERROR_NOT_NUMBER);
         }
-        // Nam ngoai khoang cho phep -> loi khoang
-        if (value < min || value > max) {
+
+        // Ngoai khoang cho phep -> bao loi
+        if ((value < min) || (value > max)) {
             throw new Exception(String.format(Message.ERROR_INT_RANGE, min, max));
         }
+
         return value;
     }
 
@@ -66,21 +63,25 @@ public final class Validation {
      * Kiem tra chuoi la so thuc (float) lon hon 0.
      *
      * @param input chuoi nguoi dung nhap
-     * @return so thuc duong hop le
+     * @return so thuc duong
      * @throws Exception neu khong phai so hoac khong lon hon 0
      */
     public static float checkPositiveFloat(String input) throws Exception {
-        float value;
+        float value = 0;
+
+        // Thu doi chuoi sang so thuc
         try {
             value = Float.parseFloat(input.trim());
         } catch (NumberFormatException e) {
-            // Khong chuyen duoc sang so -> loi khong phai so
+            // Khong phai so -> bao loi
             throw new Exception(Message.ERROR_NOT_NUMBER);
         }
-        // Khong lon hon 0 (am, bang 0, NaN) hoac vo cuc -> loi dien tich
-        if (!(value > 0) || Float.isInfinite(value)) {
+
+        // Khong lon hon 0 (am, 0, NaN) hoac vo cuc -> bao loi
+        if ((!(value > 0)) || Float.isInfinite(value)) {
             throw new Exception(Message.ERROR_AREA_POSITIVE);
         }
+
         return value;
     }
 }
