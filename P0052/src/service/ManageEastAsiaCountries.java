@@ -16,22 +16,14 @@ import repository.CountryRepository;
  */
 public class ManageEastAsiaCountries {
 
-    // Repository luu quoc gia
     private final CountryRepository countryRepository;
 
-    /**
-     * Tao Service cung Repository cua no.
-     */
+    // Tao Service cung Repository cua no
     public ManageEastAsiaCountries() {
         this.countryRepository = new CountryRepository();
     }
 
-    /**
-     * Chuc nang 1: them mot quoc gia sau khi kiem tra nghiep vu.
-     *
-     * @param request thong tin quoc gia nguoi dung nhap
-     * @throws Exception neu dien tich khong lon hon 0 hoac da du so quoc gia toi da
-     */
+    // Chuc nang 1: them mot quoc gia sau khi kiem tra nghiep vu
     public void addCountryInformation(CountryRequestDTO request) throws Exception {
         // Dien tich phai lon hon 0 (so sanh dang nay cung loai bo NaN)
         if (!(request.getTotalArea() > 0)) {
@@ -46,12 +38,7 @@ public class ManageEastAsiaCountries {
         countryRepository.save(convertToEntity(request));
     }
 
-    /**
-     * Chuc nang 2: lay quoc gia vua nhap gan nhat.
-     *
-     * @return ResponseDTO chua thong tin quoc gia do
-     * @throws Exception neu chua nhap quoc gia nao
-     */
+    // Chuc nang 2: lay quoc gia vua nhap gan nhat
     public CountryResponseDTO getRecentlyEnteredInformation() throws Exception {
         List<EastAsiaCountries> countryList = countryRepository.findAll();
         List<EastAsiaCountries> recentList = new ArrayList<>();
@@ -65,13 +52,7 @@ public class ManageEastAsiaCountries {
         return convertToResponse(recentList);
     }
 
-    /**
-     * Chuc nang 3: tim quoc gia co ten chua tu khoa (khong phan biet hoa/thuong).
-     *
-     * @param name tu khoa ten nguoi dung nhap
-     * @return ResponseDTO chua cac quoc gia khop
-     * @throws Exception neu khong tim thay quoc gia nao
-     */
+    // Chuc nang 3: tim quoc gia co ten chua tu khoa (khong phan biet hoa/thuong)
     public CountryResponseDTO searchInformationByName(String name) throws Exception {
         List<EastAsiaCountries> foundList = new ArrayList<>();
         String lowerName = name.toLowerCase();
@@ -92,12 +73,7 @@ public class ManageEastAsiaCountries {
         return convertToResponse(foundList);
     }
 
-    /**
-     * Chuc nang 4: sap xep quoc gia theo ten tang dan (khong phan biet hoa/thuong).
-     *
-     * @return ResponseDTO chua cac quoc gia da sap xep
-     * @throws Exception neu chua nhap quoc gia nao
-     */
+    // Chuc nang 4: sap xep quoc gia theo ten tang dan (khong phan biet hoa/thuong)
     public CountryResponseDTO sortInformationByAscendingOrder() throws Exception {
         List<EastAsiaCountries> countryList = countryRepository.findAll();
 
@@ -112,23 +88,13 @@ public class ManageEastAsiaCountries {
         return convertToResponse(countryList);
     }
 
-    /**
-     * Doi RequestDTO thanh Entity de luu kho.
-     *
-     * @param request du lieu nguoi dung nhap
-     * @return quoc gia tuong ung
-     */
+    // Doi RequestDTO thanh Entity de luu kho
     private EastAsiaCountries convertToEntity(CountryRequestDTO request) {
         return new EastAsiaCountries(request.getCountryCode(), request.getCountryName(),
                 request.getTotalArea(), request.getCountryTerrain());
     }
 
-    /**
-     * Doi danh sach Entity thanh ResponseDTO (moi quoc gia tu tao dong thong tin).
-     *
-     * @param countryList cac quoc gia can hien thi
-     * @return ResponseDTO chua cac dong thong tin
-     */
+    // Doi danh sach Entity thanh ResponseDTO (moi quoc gia tu tao dong thong tin)
     private CountryResponseDTO convertToResponse(List<EastAsiaCountries> countryList) {
         CountryResponseDTO response = new CountryResponseDTO();
         List<String> countryInfoList = new ArrayList<>();

@@ -8,21 +8,14 @@ import dto.CountryResponseDTO;
  */
 public class CountryView {
 
-    // Du lieu can hien thi (Controller gan vao)
     private CountryResponseDTO responseDTO;
 
-    /**
-     * Nhan ResponseDTO tu Controller.
-     *
-     * @param newResponseDTO ket qua can hien thi
-     */
+    // Nhan ResponseDTO tu Controller
     public void setResponseDTO(CountryResponseDTO newResponseDTO) {
         this.responseDTO = newResponseDTO;
     }
 
-    /**
-     * In thong bao (neu co) va bang quoc gia (neu co) ra man hinh.
-     */
+    // In thong bao (neu co) va bang quoc gia (neu co) ra man hinh
     public void display() {
         // Co thong bao (loi) -> in ra
         if (responseDTO.getMessage() != null) {

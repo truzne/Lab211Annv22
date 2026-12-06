@@ -10,25 +10,16 @@ import view.CountryView;
  */
 public class CountryController {
 
-    // Service xu ly nghiep vu
     private final ManageEastAsiaCountries manageService;
-
-    // View hien thi ket qua
     private final CountryView countryView;
 
-    /**
-     * Tao Controller cung Service va View.
-     */
+    // Tao Controller cung Service va View
     public CountryController() {
         this.manageService = new ManageEastAsiaCountries();
         this.countryView = new CountryView();
     }
 
-    /**
-     * Luong 1: them quoc gia. Thanh cong thi khong in gi, loi thi hien thong bao.
-     *
-     * @param request thong tin quoc gia nguoi dung nhap
-     */
+    // Luong 1: them quoc gia. Thanh cong thi khong in gi, loi thi hien thong bao
     public void addCountry(CountryRequestDTO request) {
         CountryResponseDTO response = new CountryResponseDTO();
 
@@ -43,9 +34,7 @@ public class CountryController {
         }
     }
 
-    /**
-     * Luong 2: hien thi quoc gia vua nhap gan nhat.
-     */
+    // Luong 2: hien thi quoc gia vua nhap gan nhat
     public void displayRecentCountry() {
         CountryResponseDTO response = new CountryResponseDTO();
 
@@ -61,11 +50,7 @@ public class CountryController {
         countryView.display();
     }
 
-    /**
-     * Luong 3: tim quoc gia theo ten.
-     *
-     * @param name tu khoa ten nguoi dung nhap
-     */
+    // Luong 3: tim quoc gia theo ten
     public void searchByName(String name) {
         CountryResponseDTO response = new CountryResponseDTO();
 
@@ -81,9 +66,7 @@ public class CountryController {
         countryView.display();
     }
 
-    /**
-     * Luong 4: hien thi quoc gia sap xep theo ten tang dan.
-     */
+    // Luong 4: hien thi quoc gia sap xep theo ten tang dan
     public void displaySortedCountries() {
         CountryResponseDTO response = new CountryResponseDTO();
 

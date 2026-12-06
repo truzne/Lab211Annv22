@@ -11,17 +11,11 @@ import utils.InputHelper;
  */
 public final class Main {
 
-    /**
-     * Ngan tao doi tuong vi lop chi chua ham static.
-     */
+    // Ngan tao doi tuong vi lop chi chua ham static
     private Main() {
     }
 
-    /**
-     * Chay vong lap menu den khi nguoi dung chon thoat.
-     *
-     * @param args tham so dong lenh (khong dung)
-     */
+    // Chay vong lap menu den khi nguoi dung chon thoat
     public static void main(String[] args) {
         CountryController controller = new CountryController();
         int choice = 0;
@@ -52,11 +46,7 @@ public final class Main {
         } while (choice != Constants.MENU_EXIT);
     }
 
-    /**
-     * Nhap thong tin mot quoc gia va dong goi thanh RequestDTO.
-     *
-     * @return RequestDTO chua du lieu da hop le
-     */
+    // Nhap thong tin mot quoc gia va dong goi thanh RequestDTO
     private static CountryRequestDTO inputCountry() {
         CountryRequestDTO request = new CountryRequestDTO();
 

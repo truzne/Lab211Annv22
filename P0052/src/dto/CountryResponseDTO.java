@@ -8,51 +8,30 @@ import java.util.List;
  */
 public class CountryResponseDTO {
 
-    // Thong bao (thuong la loi), null neu khong co
     private String message;
-
-    // Cac dong thong tin quoc gia can in
     private List<String> countryInfoList;
 
-    /**
-     * Tao DTO rong voi danh sach dong thong tin rong.
-     */
+    // Tao DTO rong voi danh sach dong thong tin rong
     public CountryResponseDTO() {
         this.countryInfoList = new ArrayList<>();
     }
 
-    /**
-     * Lay thong bao.
-     *
-     * @return thong bao, hoac null neu khong co
-     */
+    // Lay thong bao
     public String getMessage() {
         return message;
     }
 
-    /**
-     * Gan thong bao.
-     *
-     * @param newMessage thong bao moi
-     */
+    // Gan thong bao
     public void setMessage(String newMessage) {
         this.message = newMessage;
     }
 
-    /**
-     * Lay cac dong thong tin quoc gia.
-     *
-     * @return danh sach dong thong tin
-     */
+    // Lay cac dong thong tin quoc gia
     public List<String> getCountryInfoList() {
         return countryInfoList;
     }
 
-    /**
-     * Gan cac dong thong tin quoc gia.
-     *
-     * @param newInfoList danh sach dong thong tin moi
-     */
+    // Gan cac dong thong tin quoc gia
     public void setCountryInfoList(List<String> newInfoList) {
         this.countryInfoList = newInfoList;
     }

@@ -7,19 +7,11 @@ import constants.Message;
  */
 public final class Validation {
 
-    /**
-     * Ngan tao doi tuong vi lop chi chua ham static.
-     */
+    // Ngan tao doi tuong vi lop chi chua ham static
     private Validation() {
     }
 
-    /**
-     * Kiem tra chuoi khong rong.
-     *
-     * @param input chuoi nguoi dung nhap
-     * @return chuoi da trim
-     * @throws Exception neu chuoi null hoac chi gom khoang trang
-     */
+    // Kiem tra chuoi khong rong
     public static String checkNotEmpty(String input) throws Exception {
         String value = (input == null) ? "" : input.trim();
 
@@ -31,15 +23,7 @@ public final class Validation {
         return value;
     }
 
-    /**
-     * Kiem tra chuoi la so nguyen trong khoang [min, max].
-     *
-     * @param input chuoi nguoi dung nhap
-     * @param min   gia tri nho nhat
-     * @param max   gia tri lon nhat
-     * @return so nguyen hop le
-     * @throws Exception neu khong phai so hoac ngoai khoang
-     */
+    // Kiem tra chuoi la so nguyen trong khoang [min, max]
     public static int checkInt(String input, int min, int max) throws Exception {
         int value = 0;
 
@@ -59,13 +43,7 @@ public final class Validation {
         return value;
     }
 
-    /**
-     * Kiem tra chuoi la so thuc (float) lon hon 0.
-     *
-     * @param input chuoi nguoi dung nhap
-     * @return so thuc duong
-     * @throws Exception neu khong phai so hoac khong lon hon 0
-     */
+    // Kiem tra chuoi la so thuc (float) lon hon 0
     public static float checkPositiveFloat(String input) throws Exception {
         float value = 0;
 

@@ -7,46 +7,26 @@ import constants.Message;
  */
 public class EastAsiaCountries extends Country {
 
-    // Dia hinh cua quoc gia
     private String countryTerrain;
 
-    /**
-     * Tao quoc gia Dong A, goi constructor lop cha cho 3 thuoc tinh chung.
-     *
-     * @param initialCode    ma quoc gia
-     * @param initialName    ten quoc gia
-     * @param initialArea    tong dien tich
-     * @param initialTerrain dia hinh
-     */
+    // Tao quoc gia Dong A, goi constructor lop cha cho 3 thuoc tinh chung
     public EastAsiaCountries(String initialCode, String initialName, float initialArea,
             String initialTerrain) {
         super(initialCode, initialName, initialArea);
         this.countryTerrain = initialTerrain;
     }
 
-    /**
-     * Lay dia hinh.
-     *
-     * @return dia hinh cua quoc gia
-     */
+    // Lay dia hinh
     public String getCountryTerrain() {
         return countryTerrain;
     }
 
-    /**
-     * Gan dia hinh.
-     *
-     * @param newTerrain dia hinh moi
-     */
+    // Gan dia hinh
     public void setCountryTerrain(String newTerrain) {
         this.countryTerrain = newTerrain;
     }
 
-    /**
-     * Ghi de display() cua lop cha: them cot dia hinh.
-     *
-     * @return dong thong tin day du de View in ra
-     */
+    // Ghi de display() cua lop cha: them cot dia hinh
     @Override
     public String display() {
         return String.format(Message.ROW_FORMAT_EAST_ASIA,

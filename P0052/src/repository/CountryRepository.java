@@ -9,30 +9,19 @@ import model.EastAsiaCountries;
  */
 public class CountryRepository {
 
-    // Kho du lieu: quoc gia theo thu tu nhap
     private final List<EastAsiaCountries> countryList;
 
-    /**
-     * Tao kho rong.
-     */
+    // Tao kho rong
     public CountryRepository() {
         this.countryList = new ArrayList<>();
     }
 
-    /**
-     * Luu mot quoc gia vao cuoi kho.
-     *
-     * @param country quoc gia can luu
-     */
+    // Luu mot quoc gia vao cuoi kho
     public void save(EastAsiaCountries country) {
         countryList.add(country);
     }
 
-    /**
-     * Lay toan bo quoc gia.
-     *
-     * @return ban sao danh sach (sua ban sao khong anh huong kho)
-     */
+    // Lay toan bo quoc gia
     public List<EastAsiaCountries> findAll() {
         return new ArrayList<>(countryList);
     }
