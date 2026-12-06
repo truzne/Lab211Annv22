@@ -16,12 +16,10 @@ public class EastAsiaCountries extends Country {
         this.countryTerrain = initialTerrain;
     }
 
-    // Lay dia hinh
     public String getCountryTerrain() {
         return countryTerrain;
     }
 
-    // Gan dia hinh
     public void setCountryTerrain(String newTerrain) {
         this.countryTerrain = newTerrain;
     }

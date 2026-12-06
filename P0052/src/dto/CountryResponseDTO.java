@@ -16,22 +16,18 @@ public class CountryResponseDTO {
         this.countryInfoList = new ArrayList<>();
     }
 
-    // Lay thong bao
     public String getMessage() {
         return message;
     }
 
-    // Gan thong bao
     public void setMessage(String newMessage) {
         this.message = newMessage;
     }
 
-    // Lay cac dong thong tin quoc gia
     public List<String> getCountryInfoList() {
         return countryInfoList;
     }
 
-    // Gan cac dong thong tin quoc gia
     public void setCountryInfoList(List<String> newInfoList) {
         this.countryInfoList = newInfoList;
     }

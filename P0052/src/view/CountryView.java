@@ -10,7 +10,6 @@ public class CountryView {
 
     private CountryResponseDTO responseDTO;
 
-    // Nhan ResponseDTO tu Controller
     public void setResponseDTO(CountryResponseDTO newResponseDTO) {
         this.responseDTO = newResponseDTO;
     }
