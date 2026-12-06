@@ -13,21 +13,14 @@ import java.util.List;
  */
 public class StudentView {
 
-    // Du lieu can hien thi (Controller gan vao)
     private StudentResponseDTO responseDTO;
 
-    /**
-     * Nhan ResponseDTO tu Controller.
-     *
-     * @param newResponseDTO ket qua can hien thi
-     */
+    // Nhan ResponseDTO tu Controller
     public void setResponseDTO(StudentResponseDTO newResponseDTO) {
         this.responseDTO = newResponseDTO;
     }
 
-    /**
-     * In thong bao (neu co), thong tin tung hoc sinh va thong ke % (neu co).
-     */
+    // In thong bao (neu co), thong tin tung hoc sinh va thong ke % (neu co)
     public void display() {
         // Co thong bao (vi du tieu de) -> in ra
         if (responseDTO.getMessage() != null) {
@@ -38,9 +31,7 @@ public class StudentView {
         displayStatistics();
     }
 
-    /**
-     * In thong tin tung hoc sinh da xep loai.
-     */
+    // In thong tin tung hoc sinh da xep loai
     private void displayStudentInfo() {
         List<StudentInfoDTO> studentInfoList = responseDTO.getStudentInfoList();
 
@@ -56,9 +47,7 @@ public class StudentView {
         }
     }
 
-    /**
-     * In thong ke phan tram theo thu tu A, B, C, D.
-     */
+    // In thong ke phan tram theo thu tu A, B, C, D
     private void displayStatistics() {
         HashMap<String, Double> percentMap = responseDTO.getPercentMap();
 
@@ -77,12 +66,7 @@ public class StudentView {
         }
     }
 
-    /**
-     * Lam tron toi da 2 chu so thap phan de in (10 -> 10.0, 8.3333 -> 8.33).
-     *
-     * @param value gia tri can in
-     * @return chuoi da lam tron
-     */
+    // Lam tron toi da 2 chu so thap phan de in (10 -> 10.0, 8.3333 -> 8.33)
     private String round(double value) {
         double rounded = (Math.round(value * Constants.ROUND_FACTOR)) / Constants.ROUND_FACTOR;
 

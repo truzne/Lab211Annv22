@@ -5,26 +5,12 @@ package dto;
  */
 public class StudentInfoDTO {
 
-    // Ten hoc sinh
     private final String name;
-
-    // Ten lop
     private final String classes;
-
-    // Diem trung binh
     private final double average;
-
-    // Loai hoc sinh A/B/C/D
     private final String type;
 
-    /**
-     * Tao thong tin hoc sinh da xep loai.
-     *
-     * @param initialName    ten hoc sinh
-     * @param initialClasses ten lop
-     * @param initialAverage diem trung binh
-     * @param initialType    loai hoc sinh
-     */
+    // Tao thong tin hoc sinh da xep loai
     public StudentInfoDTO(String initialName, String initialClasses, double initialAverage,
             String initialType) {
         this.name = initialName;
@@ -33,38 +19,22 @@ public class StudentInfoDTO {
         this.type = initialType;
     }
 
-    /**
-     * Lay ten hoc sinh.
-     *
-     * @return ten hoc sinh
-     */
+    // Lay ten hoc sinh
     public String getName() {
         return name;
     }
 
-    /**
-     * Lay ten lop.
-     *
-     * @return ten lop
-     */
+    // Lay ten lop
     public String getClasses() {
         return classes;
     }
 
-    /**
-     * Lay diem trung binh.
-     *
-     * @return diem trung binh
-     */
+    // Lay diem trung binh
     public double getAverage() {
         return average;
     }
 
-    /**
-     * Lay loai hoc sinh.
-     *
-     * @return loai A/B/C/D
-     */
+    // Lay loai hoc sinh
     public String getType() {
         return type;
     }

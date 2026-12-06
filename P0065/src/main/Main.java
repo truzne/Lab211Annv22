@@ -10,17 +10,11 @@ import utils.InputHelper;
  */
 public final class Main {
 
-    /**
-     * Ngan tao doi tuong vi lop chi chua ham static.
-     */
+    // Ngan tao doi tuong vi lop chi chua ham static
     private Main() {
     }
 
-    /**
-     * Nhap hoc sinh den khi nguoi dung chon N, sau do hien thi ket qua va thoat.
-     *
-     * @param args tham so dong lenh (khong dung)
-     */
+    // Nhap hoc sinh den khi nguoi dung chon N, sau do hien thi ket qua va thoat
     public static void main(String[] args) {
         StudentController controller = new StudentController();
         boolean inputMore = true;
@@ -36,11 +30,7 @@ public final class Main {
         controller.displayResult();
     }
 
-    /**
-     * Nhap thong tin mot hoc sinh va dong goi thanh RequestDTO.
-     *
-     * @return RequestDTO chua du lieu da hop le
-     */
+    // Nhap thong tin mot hoc sinh va dong goi thanh RequestDTO
     private static StudentRequestDTO inputStudent() {
         StudentRequestDTO request = new StudentRequestDTO();
 
@@ -53,12 +43,7 @@ public final class Main {
         return request;
     }
 
-    /**
-     * Nhap diem mot mon hoc, loi nhac co dang "Ten mon:".
-     *
-     * @param subject ten mon hoc
-     * @return diem hop le
-     */
+    // Nhap diem mot mon hoc, loi nhac co dang "Ten mon:"
     private static double inputMark(String subject) {
         return InputHelper.inputMark(String.format(Message.INPUT_MARK, subject), subject);
     }

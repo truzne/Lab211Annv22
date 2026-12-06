@@ -11,23 +11,16 @@ import view.StudentView;
  */
 public class StudentController {
 
-    // Service xu ly nghiep vu
     private final StudentService studentService;
-
-    // View hien thi ket qua
     private final StudentView studentView;
 
-    /**
-     * Tao Controller cung Service va View.
-     */
+    // Tao Controller cung Service va View
     public StudentController() {
         this.studentService = new StudentService();
         this.studentView = new StudentView();
     }
 
-    /**
-     * Luong hien thi tieu de chuong trinh.
-     */
+    // Luong hien thi tieu de chuong trinh
     public void displayTitle() {
         StudentResponseDTO response = new StudentResponseDTO();
 
@@ -36,18 +29,12 @@ public class StudentController {
         studentView.display();
     }
 
-    /**
-     * Luong nhap: chuyen du lieu mot hoc sinh xuong Service de luu.
-     *
-     * @param request du lieu hoc sinh nguoi dung nhap
-     */
+    // Luong nhap: chuyen du lieu mot hoc sinh xuong Service de luu
     public void addStudent(StudentRequestDTO request) {
         studentService.addStudent(request);
     }
 
-    /**
-     * Luong ket qua: xep loai, thong ke % va hien thi (View chi duoc goi 1 lan).
-     */
+    // Luong ket qua: xep loai, thong ke % va hien thi (View chi duoc goi 1 lan)
     public void displayResult() {
         studentView.setResponseDTO(studentService.getClassifiedResult());
         studentView.display();

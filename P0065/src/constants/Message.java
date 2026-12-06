@@ -5,9 +5,7 @@ package constants;
  */
 public final class Message {
 
-    /**
-     * Ngan tao doi tuong vi lop chi chua hang so static.
-     */
+    // Ngan tao doi tuong vi lop chi chua hang so static
     private Message() {
     }
 

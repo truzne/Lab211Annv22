@@ -8,19 +8,11 @@ import constants.Message;
  */
 public final class Validation {
 
-    /**
-     * Ngan tao doi tuong vi lop chi chua ham static.
-     */
+    // Ngan tao doi tuong vi lop chi chua ham static
     private Validation() {
     }
 
-    /**
-     * Kiem tra chuoi khong rong.
-     *
-     * @param input chuoi nguoi dung nhap
-     * @return chuoi da trim
-     * @throws Exception neu chuoi null hoac chi gom khoang trang
-     */
+    // Kiem tra chuoi khong rong
     public static String checkNotEmpty(String input) throws Exception {
         String value = (input == null) ? "" : input.trim();
 
@@ -32,14 +24,7 @@ public final class Validation {
         return value;
     }
 
-    /**
-     * Kiem tra diem la so va nam trong khoang [MIN_MARK, MAX_MARK].
-     *
-     * @param input   chuoi nguoi dung nhap
-     * @param subject ten mon hoc, dung de ghep vao thong bao loi
-     * @return diem hop le
-     * @throws Exception neu khong phai so hoac ngoai khoang cho phep
-     */
+    // Kiem tra diem la so va nam trong khoang [MIN_MARK, MAX_MARK]
     public static double checkMark(String input, String subject) throws Exception {
         String value = (input == null) ? "" : input.trim();
         double mark = 0;
@@ -64,13 +49,7 @@ public final class Validation {
         return mark;
     }
 
-    /**
-     * Kiem tra lua chon Yes/No (khong phan biet hoa/thuong).
-     *
-     * @param input chuoi nguoi dung nhap
-     * @return true neu la Y, false neu la N
-     * @throws Exception neu khong phai Y hoac N
-     */
+    // Kiem tra lua chon Yes/No (khong phan biet hoa/thuong)
     public static boolean checkYesNo(String input) throws Exception {
         String value = (input == null) ? "" : input.trim();
 

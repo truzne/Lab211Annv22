@@ -8,36 +8,15 @@ import constants.StudentType;
  */
 public class Student {
 
-    // Ten hoc sinh
     private String name;
-
-    // Ten lop
     private String classes;
-
-    // Diem Toan
     private double maths;
-
-    // Diem Hoa
     private double chemistry;
-
-    // Diem Ly
     private double physics;
-
-    // Diem trung binh (gan sau khi xep loai)
     private double average;
-
-    // Loai hoc sinh (gan sau khi xep loai)
     private StudentType type;
 
-    /**
-     * Tao hoc sinh tu du lieu nhap; average va type de trong cho den khi xep loai.
-     *
-     * @param initialName      ten hoc sinh
-     * @param initialClasses   ten lop
-     * @param initialMaths     diem Toan
-     * @param initialChemistry diem Hoa
-     * @param initialPhysics   diem Ly
-     */
+    // Tao hoc sinh tu du lieu nhap; average va type de trong cho den khi xep loai
     public Student(String initialName, String initialClasses, double initialMaths,
             double initialChemistry, double initialPhysics) {
         this.name = initialName;
@@ -47,83 +26,47 @@ public class Student {
         this.physics = initialPhysics;
     }
 
-    /**
-     * Lay ten hoc sinh.
-     *
-     * @return ten hoc sinh
-     */
+    // Lay ten hoc sinh
     public String getName() {
         return name;
     }
 
-    /**
-     * Lay ten lop.
-     *
-     * @return ten lop
-     */
+    // Lay ten lop
     public String getClasses() {
         return classes;
     }
 
-    /**
-     * Lay diem Toan.
-     *
-     * @return diem Toan
-     */
+    // Lay diem Toan
     public double getMaths() {
         return maths;
     }
 
-    /**
-     * Lay diem Hoa.
-     *
-     * @return diem Hoa
-     */
+    // Lay diem Hoa
     public double getChemistry() {
         return chemistry;
     }
 
-    /**
-     * Lay diem Ly.
-     *
-     * @return diem Ly
-     */
+    // Lay diem Ly
     public double getPhysics() {
         return physics;
     }
 
-    /**
-     * Lay diem trung binh.
-     *
-     * @return diem trung binh (0 neu chua xep loai)
-     */
+    // Lay diem trung binh
     public double getAverage() {
         return average;
     }
 
-    /**
-     * Gan diem trung binh.
-     *
-     * @param newAverage diem trung binh da tinh
-     */
+    // Gan diem trung binh
     public void setAverage(double newAverage) {
         this.average = newAverage;
     }
 
-    /**
-     * Lay loai hoc sinh.
-     *
-     * @return loai A/B/C/D (null neu chua xep loai)
-     */
+    // Lay loai hoc sinh
     public StudentType getType() {
         return type;
     }
 
-    /**
-     * Gan loai hoc sinh.
-     *
-     * @param newType loai da xep
-     */
+    // Gan loai hoc sinh
     public void setType(StudentType newType) {
         this.type = newType;
     }

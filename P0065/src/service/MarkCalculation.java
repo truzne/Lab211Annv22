@@ -12,27 +12,13 @@ import model.Student;
  */
 public class MarkCalculation {
 
-    /**
-     * Chuc nang 1: tao doi tuong Student tu du lieu da nhap.
-     *
-     * @param name      ten hoc sinh
-     * @param classes   ten lop
-     * @param maths     diem Toan
-     * @param chemistry diem Hoa
-     * @param physics   diem Ly
-     * @return hoc sinh chua xep loai
-     */
+    // Chuc nang 1: tao doi tuong Student tu du lieu da nhap
     public Student createStudent(String name, String classes, double maths,
             double chemistry, double physics) {
         return new Student(name, classes, maths, chemistry, physics);
     }
 
-    /**
-     * Chuc nang 2: tinh diem trung binh va xep loai, gan ket qua len tung Student.
-     *
-     * @param studentList danh sach hoc sinh chua xep loai
-     * @return danh sach hoc sinh da xep loai
-     */
+    // Chuc nang 2: tinh diem trung binh va xep loai, gan ket qua len tung Student
     public List<Student> averageStudent(List<Student> studentList) {
         // Tinh diem trung binh va loai cho tung hoc sinh
         for (Student student : studentList) {
@@ -46,12 +32,7 @@ public class MarkCalculation {
         return studentList;
     }
 
-    /**
-     * Chuc nang 3: thong ke phan tram hoc sinh theo tung loai.
-     *
-     * @param studentList danh sach hoc sinh da xep loai
-     * @return map phan tram voi key "A", "B", "C", "D"
-     */
+    // Chuc nang 3: thong ke phan tram hoc sinh theo tung loai
     public HashMap<String, Double> getPercentTypeStudent(List<Student> studentList) {
         HashMap<String, Double> percentMap = new HashMap<>();
 
@@ -82,12 +63,7 @@ public class MarkCalculation {
         return percentMap;
     }
 
-    /**
-     * Xep loai theo diem trung binh. Dung EPSILON de bu sai so so thuc.
-     *
-     * @param average diem trung binh
-     * @return loai A (>7.5), B (6 den 7.5), C (4 den duoi 6) hoac D (duoi 4)
-     */
+    // Xep loai theo diem trung binh. Dung EPSILON de bu sai so so thuc
     private StudentType classify(double average) {
         // Lon hon 7.5 -> loai A
         if (average > (Constants.TYPE_A_MIN + Constants.EPSILON)) {

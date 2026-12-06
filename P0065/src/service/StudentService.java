@@ -13,25 +13,16 @@ import repository.StudentRepository;
  */
 public class StudentService {
 
-    // Repository luu hoc sinh
     private final StudentRepository studentRepository;
-
-    // Doi tuong tinh diem, xep loai, thong ke
     private final MarkCalculation markCalculation;
 
-    /**
-     * Tao Service cung Repository va MarkCalculation.
-     */
+    // Tao Service cung Repository va MarkCalculation
     public StudentService() {
         this.studentRepository = new StudentRepository();
         this.markCalculation = new MarkCalculation();
     }
 
-    /**
-     * Them hoc sinh: doi RequestDTO thanh Student roi luu.
-     *
-     * @param request du lieu hoc sinh nguoi dung nhap
-     */
+    // Them hoc sinh: doi RequestDTO thanh Student roi luu
     public void addStudent(StudentRequestDTO request) {
         Student student = markCalculation.createStudent(request.getName(),
                 request.getClasses(), request.getMaths(), request.getChemistry(),
@@ -40,11 +31,7 @@ public class StudentService {
         studentRepository.save(student);
     }
 
-    /**
-     * Xep loai tat ca hoc sinh va thong ke % theo loai.
-     *
-     * @return ResponseDTO chua thong tin tung hoc sinh va thong ke phan tram
-     */
+    // Xep loai tat ca hoc sinh va thong ke % theo loai
     public StudentResponseDTO getClassifiedResult() {
         StudentResponseDTO response = new StudentResponseDTO();
         List<StudentInfoDTO> studentInfoList = new ArrayList<>();
@@ -60,12 +47,7 @@ public class StudentService {
         return response;
     }
 
-    /**
-     * Doi Student (da xep loai) thanh StudentInfoDTO.
-     *
-     * @param student hoc sinh da co average va type
-     * @return thong tin san sang hien thi
-     */
+    // Doi Student (da xep loai) thanh StudentInfoDTO
     private StudentInfoDTO convertToInfo(Student student) {
         return new StudentInfoDTO(student.getName(), student.getClasses(),
                 student.getAverage(), student.getType().name());
