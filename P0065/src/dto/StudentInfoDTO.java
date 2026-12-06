@@ -19,22 +19,18 @@ public class StudentInfoDTO {
         this.type = initialType;
     }
 
-    // Lay ten hoc sinh
     public String getName() {
         return name;
     }
 
-    // Lay ten lop
     public String getClasses() {
         return classes;
     }
 
-    // Lay diem trung binh
     public double getAverage() {
         return average;
     }
 
-    // Lay loai hoc sinh
     public String getType() {
         return type;
     }

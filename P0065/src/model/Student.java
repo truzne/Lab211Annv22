@@ -26,47 +26,38 @@ public class Student {
         this.physics = initialPhysics;
     }
 
-    // Lay ten hoc sinh
     public String getName() {
         return name;
     }
 
-    // Lay ten lop
     public String getClasses() {
         return classes;
     }
 
-    // Lay diem Toan
     public double getMaths() {
         return maths;
     }
 
-    // Lay diem Hoa
     public double getChemistry() {
         return chemistry;
     }
 
-    // Lay diem Ly
     public double getPhysics() {
         return physics;
     }
 
-    // Lay diem trung binh
     public double getAverage() {
         return average;
     }
 
-    // Gan diem trung binh
     public void setAverage(double newAverage) {
         this.average = newAverage;
     }
 
-    // Lay loai hoc sinh
     public StudentType getType() {
         return type;
     }
 
-    // Gan loai hoc sinh
     public void setType(StudentType newType) {
         this.type = newType;
     }

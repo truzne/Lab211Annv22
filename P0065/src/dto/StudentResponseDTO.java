@@ -19,32 +19,26 @@ public class StudentResponseDTO {
         this.percentMap = new HashMap<>();
     }
 
-    // Lay thong bao
     public String getMessage() {
         return message;
     }
 
-    // Gan thong bao
     public void setMessage(String newMessage) {
         this.message = newMessage;
     }
 
-    // Lay thong tin cac hoc sinh
     public List<StudentInfoDTO> getStudentInfoList() {
         return studentInfoList;
     }
 
-    // Gan thong tin cac hoc sinh
     public void setStudentInfoList(List<StudentInfoDTO> newInfoList) {
         this.studentInfoList = newInfoList;
     }
 
-    // Lay thong ke phan tram theo loai
     public HashMap<String, Double> getPercentMap() {
         return percentMap;
     }
 
-    // Gan thong ke phan tram theo loai
     public void setPercentMap(HashMap<String, Double> newPercentMap) {
         this.percentMap = newPercentMap;
     }

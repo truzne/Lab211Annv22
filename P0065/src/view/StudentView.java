@@ -15,7 +15,6 @@ public class StudentView {
 
     private StudentResponseDTO responseDTO;
 
-    // Nhan ResponseDTO tu Controller
     public void setResponseDTO(StudentResponseDTO newResponseDTO) {
         this.responseDTO = newResponseDTO;
     }
