@@ -3,83 +3,77 @@ package view;
 import constants.Constants;
 import constants.Message;
 import constants.StudentType;
+import dto.StudentInfoDTO;
 import dto.StudentResponseDTO;
 import java.util.HashMap;
 import java.util.List;
 
 /**
- * View (tang hien thi) - mui ten "Response" tra ket qua ve cho User.
- * Trach nhiem duy nhat (SRP): nhan du lieu Controller gui sang va in ra man hinh
- * (tieu de, tung hoc sinh, thong ke %). Chi lam tron so khi in.
- * Khong goi Service/Repository, khong xu ly nghiep vu, khong doc ban phim.
+ * View: nhan ResponseDTO tu Controller qua thuoc tinh va in ra man hinh.
  */
 public class StudentView {
 
-    // Danh sach hoc sinh da xep loai can hien thi (Controller gan vao)
-    private List<StudentResponseDTO> students;
-    // Thong ke phan tram theo loai (Controller gan vao)
-    private HashMap<String, Double> statistics;
-    // Thong bao can hien thi, vi du tieu de (Controller gan vao)
-    private String message;
+    // Du lieu can hien thi (Controller gan vao)
+    private StudentResponseDTO responseDTO;
 
     /**
-     * Nhan danh sach hoc sinh tu Controller.
+     * Nhan ResponseDTO tu Controller.
      *
-     * @param students hoc sinh da xep loai
+     * @param newResponseDTO ket qua can hien thi
      */
-    public void setStudents(List<StudentResponseDTO> students) {
-        this.students = students;
+    public void setResponseDTO(StudentResponseDTO newResponseDTO) {
+        this.responseDTO = newResponseDTO;
     }
 
     /**
-     * Nhan thong ke tu Controller.
-     *
-     * @param statistics phan tram theo loai, key "A", "B", "C", "D"
+     * In thong bao (neu co), thong tin tung hoc sinh va thong ke % (neu co).
      */
-    public void setStatistics(HashMap<String, Double> statistics) {
-        this.statistics = statistics;
-    }
+    public void display() {
+        // Co thong bao (vi du tieu de) -> in ra
+        if (responseDTO.getMessage() != null) {
+            System.out.println(responseDTO.getMessage());
+        }
 
-    /**
-     * Nhan thong bao tu Controller.
-     *
-     * @param message noi dung thong bao
-     */
-    public void setMessage(String message) {
-        this.message = message;
-    }
-
-    /**
-     * In thong bao ra man hinh.
-     */
-    public void displayMessage() {
-        System.out.println(message);
+        displayStudentInfo();
+        displayStatistics();
     }
 
     /**
      * In thong tin tung hoc sinh da xep loai.
      */
-    public void displayStudents() {
+    private void displayStudentInfo() {
+        List<StudentInfoDTO> studentInfoList = responseDTO.getStudentInfoList();
+
         // In lan luot tung hoc sinh, danh so tu 1
-        for (int i = 0; i < students.size(); i++) {
-            StudentResponseDTO student = students.get(i);
-            System.out.println(String.format(Message.STUDENT_HEADER, i + 1));
-            System.out.println(String.format(Message.STUDENT_NAME, student.getName()));
-            System.out.println(String.format(Message.STUDENT_CLASSES, student.getClasses()));
-            System.out.println(String.format(Message.STUDENT_AVG, round(student.getAverage())));
-            System.out.println(String.format(Message.STUDENT_TYPE, student.getType()));
+        for (int i = 0; i < studentInfoList.size(); i++) {
+            StudentInfoDTO info = studentInfoList.get(i);
+
+            System.out.println(String.format(Message.STUDENT_HEADER, (i + 1)));
+            System.out.println(String.format(Message.STUDENT_NAME, info.getName()));
+            System.out.println(String.format(Message.STUDENT_CLASSES, info.getClasses()));
+            System.out.println(String.format(Message.STUDENT_AVG, round(info.getAverage())));
+            System.out.println(String.format(Message.STUDENT_TYPE, info.getType()));
         }
     }
 
     /**
-     * In thong ke phan tram theo thu tu A, B, C, D (HashMap khong giu thu tu nen phai duyet enum).
+     * In thong ke phan tram theo thu tu A, B, C, D.
      */
-    public void displayStatistics() {
+    private void displayStatistics() {
+        HashMap<String, Double> percentMap = responseDTO.getPercentMap();
+
+        // Khong co thong ke -> khong in gi
+        if (percentMap.isEmpty()) {
+            return;
+        }
+
         System.out.println(Message.CLASSIFICATION_HEADER);
-        // Duyet theo thu tu khai bao cua enum de luon in A, B, C, D
+
+        // Duyet enum de luon in dung thu tu (HashMap khong giu thu tu)
         for (StudentType type : StudentType.values()) {
-            System.out.println(String.format(Message.CLASSIFICATION_LINE,
-                    type.name(), round(statistics.get(type.name()))));
+            String percent = round(percentMap.get(type.name()));
+
+            System.out.println(String.format(Message.CLASSIFICATION_LINE, type.name(), percent));
         }
     }
 
@@ -90,6 +84,8 @@ public class StudentView {
      * @return chuoi da lam tron
      */
     private String round(double value) {
-        return String.valueOf(Math.round(value * Constants.ROUND_FACTOR) / Constants.ROUND_FACTOR);
+        double rounded = (Math.round(value * Constants.ROUND_FACTOR)) / Constants.ROUND_FACTOR;
+
+        return String.valueOf(rounded);
     }
 }

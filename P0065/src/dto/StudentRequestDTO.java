@@ -1,45 +1,29 @@
 package dto;
 
 /**
- * DTO chieu DI (Request): mang du lieu nguoi dung nhap cho mot hoc sinh
- * tu Main sang Controller, roi Controller chuyen xuong Service.
- * Trach nhiem duy nhat (SRP): dong goi du lieu dau vao da duoc validate dinh dang.
+ * DTO chieu DI: du lieu mot hoc sinh nguoi dung nhap (Main -> Controller -> Service).
  */
 public class StudentRequestDTO {
 
-    // Ten hoc sinh nguoi dung nhap
+    // Ten hoc sinh
     private String name;
-    // Ten lop nguoi dung nhap
+
+    // Ten lop
     private String classes;
-    // Diem Toan nguoi dung nhap
+
+    // Diem Toan
     private double maths;
-    // Diem Hoa nguoi dung nhap
+
+    // Diem Hoa
     private double chemistry;
-    // Diem Ly nguoi dung nhap
+
+    // Diem Ly
     private double physics;
 
     /**
-     * Constructor khong tham so (chuan JavaBean).
+     * Tao DTO rong (chuan JavaBean).
      */
     public StudentRequestDTO() {
-    }
-
-    /**
-     * Constructor day du tham so.
-     *
-     * @param name      ten hoc sinh
-     * @param classes   ten lop
-     * @param maths     diem Toan
-     * @param chemistry diem Hoa
-     * @param physics   diem Ly
-     */
-    public StudentRequestDTO(String name, String classes, double maths, double chemistry,
-            double physics) {
-        this.name = name;
-        this.classes = classes;
-        this.maths = maths;
-        this.chemistry = chemistry;
-        this.physics = physics;
     }
 
     /**
@@ -54,10 +38,10 @@ public class StudentRequestDTO {
     /**
      * Gan ten hoc sinh.
      *
-     * @param name ten hoc sinh
+     * @param newName ten hoc sinh moi
      */
-    public void setName(String name) {
-        this.name = name;
+    public void setName(String newName) {
+        this.name = newName;
     }
 
     /**
@@ -72,10 +56,10 @@ public class StudentRequestDTO {
     /**
      * Gan ten lop.
      *
-     * @param classes ten lop
+     * @param newClasses ten lop moi
      */
-    public void setClasses(String classes) {
-        this.classes = classes;
+    public void setClasses(String newClasses) {
+        this.classes = newClasses;
     }
 
     /**
@@ -90,10 +74,10 @@ public class StudentRequestDTO {
     /**
      * Gan diem Toan.
      *
-     * @param maths diem Toan
+     * @param newMaths diem Toan moi
      */
-    public void setMaths(double maths) {
-        this.maths = maths;
+    public void setMaths(double newMaths) {
+        this.maths = newMaths;
     }
 
     /**
@@ -108,10 +92,10 @@ public class StudentRequestDTO {
     /**
      * Gan diem Hoa.
      *
-     * @param chemistry diem Hoa
+     * @param newChemistry diem Hoa moi
      */
-    public void setChemistry(double chemistry) {
-        this.chemistry = chemistry;
+    public void setChemistry(double newChemistry) {
+        this.chemistry = newChemistry;
     }
 
     /**
@@ -126,9 +110,9 @@ public class StudentRequestDTO {
     /**
      * Gan diem Ly.
      *
-     * @param physics diem Ly
+     * @param newPhysics diem Ly moi
      */
-    public void setPhysics(double physics) {
-        this.physics = physics;
+    public void setPhysics(double newPhysics) {
+        this.physics = newPhysics;
     }
 }

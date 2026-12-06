@@ -2,54 +2,54 @@ package controller;
 
 import constants.Message;
 import dto.StudentRequestDTO;
+import dto.StudentResponseDTO;
 import service.StudentService;
 import view.StudentView;
 
 /**
- * Controller (tang dieu phoi) trong mo hinh MVC.
- * Trach nhiem duy nhat (SRP): nhan Request tu Main -> goi Service (Model)
- * lay ket qua -> gui du lieu sang View de hien thi.
- * Khong chua quy tac nghiep vu, khong doc ban phim, khong tu in ra man hinh.
+ * Controller: nhan DTO tu Main, goi Service, gui ket qua sang View (goi View 1 lan moi luong).
  */
 public class StudentController {
 
-    // Tang Model: xu ly nghiep vu
+    // Service xu ly nghiep vu
     private final StudentService studentService;
-    // Tang View: hien thi ket qua
+
+    // View hien thi ket qua
     private final StudentView studentView;
 
     /**
-     * Khoi tao Controller cung Service va View no dieu phoi.
+     * Tao Controller cung Service va View.
      */
     public StudentController() {
-        studentService = new StudentService();
-        studentView = new StudentView();
+        this.studentService = new StudentService();
+        this.studentView = new StudentView();
     }
 
     /**
-     * Hien thi tieu de chuong trinh.
+     * Luong hien thi tieu de chuong trinh.
      */
     public void displayTitle() {
-        studentView.setMessage(Message.TITLE);
-        studentView.displayMessage();
+        StudentResponseDTO response = new StudentResponseDTO();
+
+        response.setMessage(Message.TITLE);
+        studentView.setResponseDTO(response);
+        studentView.display();
     }
 
     /**
-     * Chuc nang 1: chuyen du lieu mot hoc sinh xuong Service de luu.
+     * Luong nhap: chuyen du lieu mot hoc sinh xuong Service de luu.
      *
-     * @param request du lieu hoc sinh nguoi dung da nhap
+     * @param request du lieu hoc sinh nguoi dung nhap
      */
     public void addStudent(StudentRequestDTO request) {
         studentService.addStudent(request);
     }
 
     /**
-     * Chuc nang 2: lay hoc sinh da xep loai va thong ke %, gui sang View hien thi.
+     * Luong ket qua: xep loai, thong ke % va hien thi (View chi duoc goi 1 lan).
      */
     public void displayResult() {
-        studentView.setStudents(studentService.getClassifiedStudents());
-        studentView.displayStudents();
-        studentView.setStatistics(studentService.getStatistics());
-        studentView.displayStatistics();
+        studentView.setResponseDTO(studentService.getClassifiedResult());
+        studentView.display();
     }
 }

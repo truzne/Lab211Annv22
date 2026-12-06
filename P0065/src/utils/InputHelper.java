@@ -3,26 +3,23 @@ package utils;
 import java.util.Scanner;
 
 /**
- * Lop tien ich NHAP lieu tu ban phim.
- * Trach nhiem duy nhat (SRP): in loi nhac -> doc 1 dong -> goi Validation;
- * neu sai thi in loi va bat nhap lai dung truong do (khong quay ve dau).
- * Viec "kiem tra the nao" uy quyen cho Validation, lop nay chi lo "nhap lai".
+ * Nhap du lieu tu ban phim: in loi nhac, doc 1 dong, kiem tra, sai thi bao loi va nhap lai.
  */
 public final class InputHelper {
 
-    // Mot Scanner duy nhat dung chung cho toan chuong trinh
+    // Scanner dung chung cho toan chuong trinh
     private static final Scanner SCANNER = new Scanner(System.in);
 
     /**
      * Ham kiem tra mot chuoi nhap: tra ve gia tri hop le hoac nem Exception.
      *
-     * @param <T> kieu gia tri tra ve sau khi kiem tra
+     * @param <T> kieu gia tri tra ve
      */
     @FunctionalInterface
-    private interface Checker<T> {
+    private interface IChecker<T> {
 
         /**
-         * Kiem tra va chuyen chuoi nhap sang gia tri kieu T.
+         * Kiem tra va doi chuoi nhap sang gia tri kieu T.
          *
          * @param input chuoi nguoi dung nhap
          * @return gia tri hop le
@@ -32,27 +29,29 @@ public final class InputHelper {
     }
 
     /**
-     * Constructor private: ngan tao doi tuong vi lop chi chua ham static.
+     * Ngan tao doi tuong vi lop chi chua ham static.
      */
     private InputHelper() {
     }
 
     /**
-     * Vong lap nhap chung: in loi nhac va doc lai cho den khi hop le.
+     * Lap in loi nhac va doc lai cho den khi hop le.
      *
      * @param <T>     kieu gia tri tra ve
-     * @param prompt  loi nhac in truoc khi nhap
+     * @param prompt  loi nhac
      * @param checker ham kiem tra chuoi nhap
-     * @return gia tri hop le dau tien nguoi dung nhap
+     * @return gia tri hop le dau tien
      */
-    private static <T> T inputUntilValid(String prompt, Checker<T> checker) {
+    private static <T> T inputUntilValid(String prompt, IChecker<T> checker) {
         // Lap den khi checker khong nem loi
         while (true) {
             System.out.print(prompt);
+
+            // Thu kiem tra chuoi vua nhap
             try {
                 return checker.check(SCANNER.nextLine());
             } catch (Exception e) {
-                // Sai -> in loi roi lap lai de nhap lai
+                // Sai -> in loi roi nhap lai
                 System.out.println(e.getMessage());
             }
         }

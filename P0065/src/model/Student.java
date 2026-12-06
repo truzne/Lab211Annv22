@@ -3,43 +3,48 @@ package model;
 import constants.StudentType;
 
 /**
- * Entity (thuc the) hoc sinh: ten, lop, diem 3 mon, diem trung binh, loai.
- * Trach nhiem duy nhat (SRP): giu trang thai cua mot hoc sinh.
- * Hai truong average va type chi co gia tri sau khi MarkCalculation xep loai.
- * Khong validate, khong in ra man hinh, khong chua logic nghiep vu.
+ * Entity hoc sinh: ten, lop, diem 3 mon, diem trung binh va loai.
+ * Hai truong average va type chi co gia tri sau khi xep loai.
  */
 public class Student {
 
     // Ten hoc sinh
     private String name;
+
     // Ten lop
     private String classes;
+
     // Diem Toan
     private double maths;
+
     // Diem Hoa
     private double chemistry;
+
     // Diem Ly
     private double physics;
+
     // Diem trung binh (gan sau khi xep loai)
     private double average;
-    // Loai hoc sinh A/B/C/D (gan sau khi xep loai)
+
+    // Loai hoc sinh (gan sau khi xep loai)
     private StudentType type;
 
     /**
-     * Constructor nhan thong tin nhap vao; average va type de trong cho den khi xep loai.
+     * Tao hoc sinh tu du lieu nhap; average va type de trong cho den khi xep loai.
      *
-     * @param name      ten hoc sinh
-     * @param classes   ten lop
-     * @param maths     diem Toan
-     * @param chemistry diem Hoa
-     * @param physics   diem Ly
+     * @param initialName      ten hoc sinh
+     * @param initialClasses   ten lop
+     * @param initialMaths     diem Toan
+     * @param initialChemistry diem Hoa
+     * @param initialPhysics   diem Ly
      */
-    public Student(String name, String classes, double maths, double chemistry, double physics) {
-        this.name = name;
-        this.classes = classes;
-        this.maths = maths;
-        this.chemistry = chemistry;
-        this.physics = physics;
+    public Student(String initialName, String initialClasses, double initialMaths,
+            double initialChemistry, double initialPhysics) {
+        this.name = initialName;
+        this.classes = initialClasses;
+        this.maths = initialMaths;
+        this.chemistry = initialChemistry;
+        this.physics = initialPhysics;
     }
 
     /**
@@ -99,10 +104,10 @@ public class Student {
     /**
      * Gan diem trung binh.
      *
-     * @param average diem trung binh da tinh
+     * @param newAverage diem trung binh da tinh
      */
-    public void setAverage(double average) {
-        this.average = average;
+    public void setAverage(double newAverage) {
+        this.average = newAverage;
     }
 
     /**
@@ -117,9 +122,9 @@ public class Student {
     /**
      * Gan loai hoc sinh.
      *
-     * @param type loai da xep
+     * @param newType loai da xep
      */
-    public void setType(StudentType type) {
-        this.type = type;
+    public void setType(StudentType newType) {
+        this.type = newType;
     }
 }

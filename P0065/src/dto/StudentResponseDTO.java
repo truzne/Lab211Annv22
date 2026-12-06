@@ -1,70 +1,82 @@
 package dto;
 
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+
 /**
- * DTO chieu VE (Response): mang thong tin mot hoc sinh DA XEP LOAI tu Service
- * ve Controller, roi Controller gui sang View de hien thi.
- * Trach nhiem duy nhat (SRP): chua du lieu "san sang hien thi". Chi doc (immutable),
- * khong tu dinh dang chuoi in ra - viec do thuoc ve View.
+ * DTO chieu VE: ket qua can hien thi (Service -> Controller -> View).
  */
 public class StudentResponseDTO {
 
-    // Ten hoc sinh
-    private final String name;
-    // Ten lop
-    private final String classes;
-    // Diem trung binh (Service da tinh)
-    private final double average;
-    // Loai hoc sinh A/B/C/D (Service da xep)
-    private final String type;
+    // Thong bao can hien thi (vi du tieu de), null neu khong co
+    private String message;
+
+    // Thong tin tung hoc sinh da xep loai
+    private List<StudentInfoDTO> studentInfoList;
+
+    // Phan tram theo loai, key "A", "B", "C", "D" (rong neu khong co thong ke)
+    private HashMap<String, Double> percentMap;
 
     /**
-     * Constructor day du tham so - Service tao doi tuong nay sau khi xep loai.
-     *
-     * @param name    ten hoc sinh
-     * @param classes ten lop
-     * @param average diem trung binh
-     * @param type    loai hoc sinh
+     * Tao DTO rong voi danh sach va thong ke rong.
      */
-    public StudentResponseDTO(String name, String classes, double average, String type) {
-        this.name = name;
-        this.classes = classes;
-        this.average = average;
-        this.type = type;
+    public StudentResponseDTO() {
+        this.studentInfoList = new ArrayList<>();
+        this.percentMap = new HashMap<>();
     }
 
     /**
-     * Lay ten hoc sinh.
+     * Lay thong bao.
      *
-     * @return ten hoc sinh
+     * @return thong bao, hoac null neu khong co
      */
-    public String getName() {
-        return name;
+    public String getMessage() {
+        return message;
     }
 
     /**
-     * Lay ten lop.
+     * Gan thong bao.
      *
-     * @return ten lop
+     * @param newMessage thong bao moi
      */
-    public String getClasses() {
-        return classes;
+    public void setMessage(String newMessage) {
+        this.message = newMessage;
     }
 
     /**
-     * Lay diem trung binh.
+     * Lay thong tin cac hoc sinh.
      *
-     * @return diem trung binh
+     * @return danh sach thong tin hoc sinh
      */
-    public double getAverage() {
-        return average;
+    public List<StudentInfoDTO> getStudentInfoList() {
+        return studentInfoList;
     }
 
     /**
-     * Lay loai hoc sinh.
+     * Gan thong tin cac hoc sinh.
      *
-     * @return loai A/B/C/D
+     * @param newInfoList danh sach thong tin hoc sinh moi
      */
-    public String getType() {
-        return type;
+    public void setStudentInfoList(List<StudentInfoDTO> newInfoList) {
+        this.studentInfoList = newInfoList;
+    }
+
+    /**
+     * Lay thong ke phan tram theo loai.
+     *
+     * @return map phan tram, key la A, B, C, D
+     */
+    public HashMap<String, Double> getPercentMap() {
+        return percentMap;
+    }
+
+    /**
+     * Gan thong ke phan tram theo loai.
+     *
+     * @param newPercentMap map phan tram moi
+     */
+    public void setPercentMap(HashMap<String, Double> newPercentMap) {
+        this.percentMap = newPercentMap;
     }
 }
