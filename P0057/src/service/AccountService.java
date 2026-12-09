@@ -3,13 +3,12 @@ package service;
 import constants.Message;
 import dto.AccountRequestDTO;
 import dto.AccountResponseDTO;
-import java.io.IOException;
 import java.util.List;
 import model.Account;
 import repository.AccountRepository;
 
 /**
- * Service nghiep vu tai khoan: nap du lieu, chong trung username, dang nhap.
+ * Service chi chua nghiep vu tai khoan: nap du lieu, chong trung username, tim tai khoan.
  * Hai ham addAccount va find theo yeu cau cua de P0057.
  */
 public class AccountService {
@@ -29,7 +28,7 @@ public class AccountService {
         }
     }
 
-    // Them tai khoan moi, nem loi neu trung username hoac khong ghi duoc file
+    // Them tai khoan moi, nem loi neu trung username
     public void addAccount(AccountRequestDTO request) throws Exception {
         // Username khong duoc trung (khong phan biet hoa/thuong)
         for (Account account : accountRepository.findAll()) {
@@ -39,26 +38,17 @@ public class AccountService {
             }
         }
 
-        // Thu ghi tai khoan moi xuong file
-        try {
-            accountRepository.save(convertToEntity(request));
-        } catch (IOException e) {
-            // Loi he thong file -> doi thanh thong bao de hieu
-            throw new Exception(Message.ERROR_WRITE_FILE);
-        }
+        accountRepository.save(convertToEntity(request));
     }
 
-    // Tim tai khoan khop username va password trong Collection de dang nhap
+    // Tim tai khoan khop username va password trong Collection
     public AccountResponseDTO find(AccountRequestDTO request) throws Exception {
-        AccountResponseDTO response = new AccountResponseDTO();
-
         // Duyet tung tai khoan trong kho
         for (Account account : accountRepository.findAll()) {
             // Username khong phan biet hoa/thuong, password phai khop chinh xac
             if (account.getUsername().equalsIgnoreCase(request.getUsername())
                     && account.getPassword().equals(request.getPassword())) {
-                response.setMessage(Message.SUCCESS_LOGIN);
-                return response;
+                return convertToResponse(account);
             }
         }
 
@@ -68,5 +58,13 @@ public class AccountService {
     // Doi RequestDTO thanh Entity
     private Account convertToEntity(AccountRequestDTO request) {
         return new Account(request.getUsername(), request.getPassword());
+    }
+
+    // Doi Entity thanh ResponseDTO
+    private AccountResponseDTO convertToResponse(Account account) {
+        AccountResponseDTO response = new AccountResponseDTO();
+
+        response.setUsername(account.getUsername());
+        return response;
     }
 }

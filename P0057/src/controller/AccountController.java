@@ -3,6 +3,7 @@ package controller;
 import constants.Message;
 import dto.AccountRequestDTO;
 import dto.AccountResponseDTO;
+import java.io.IOException;
 import java.util.List;
 import service.AccountService;
 import view.AccountView;
@@ -34,8 +35,11 @@ public class AccountController {
         try {
             accountService.addAccount(request);
             response.setMessage(Message.SUCCESS_CREATE);
+        } catch (IOException e) {
+            // Khong ghi duoc user.dat -> bao loi file
+            response.setMessage(Message.ERROR_WRITE_FILE);
         } catch (Exception e) {
-            // Trung username hoac loi ghi file -> dung loi lam ket qua
+            // Trung username -> dung loi lam ket qua
             response.setMessage(e.getMessage());
         }
 
@@ -50,6 +54,7 @@ public class AccountController {
         // Thu tim tai khoan khop
         try {
             response = accountService.find(request);
+            response.setMessage(Message.SUCCESS_LOGIN);
         } catch (Exception e) {
             // Sai username hoac password -> dung loi lam ket qua
             response.setMessage(e.getMessage());
