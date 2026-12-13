@@ -17,11 +17,9 @@ public class Country {
     // Tong dien tich
     protected float totalArea;
 
-    // Tao quoc gia rong (chuan JavaBean)
     public Country() {
     }
 
-    // Tao quoc gia day du thong tin
     public Country(String initialCode, String initialName, float initialArea) {
         this.countryCode = initialCode;
         this.countryName = initialName;
@@ -32,24 +30,24 @@ public class Country {
         return countryCode;
     }
 
-    public void setCountryCode(String newCode) {
-        this.countryCode = newCode;
+    public void setCountryCode(String countryCode) {
+        this.countryCode = countryCode;
     }
 
     public String getCountryName() {
         return countryName;
     }
 
-    public void setCountryName(String newName) {
-        this.countryName = newName;
+    public void setCountryName(String countryName) {
+        this.countryName = countryName;
     }
 
     public float getTotalArea() {
         return totalArea;
     }
 
-    public void setTotalArea(float newArea) {
-        this.totalArea = newArea;
+    public void setTotalArea(float totalArea) {
+        this.totalArea = totalArea;
     }
 
     // Tao chuoi thong tin cua mot quoc gia (ma, ten, dien tich)

@@ -9,7 +9,6 @@ public class EastAsiaCountries extends Country {
 
     private String countryTerrain;
 
-    // Tao quoc gia Dong A, goi constructor lop cha cho 3 thuoc tinh chung
     public EastAsiaCountries(String initialCode, String initialName, float initialArea,
             String initialTerrain) {
         super(initialCode, initialName, initialArea);
@@ -20,8 +19,8 @@ public class EastAsiaCountries extends Country {
         return countryTerrain;
     }
 
-    public void setCountryTerrain(String newTerrain) {
-        this.countryTerrain = newTerrain;
+    public void setCountryTerrain(String countryTerrain) {
+        this.countryTerrain = countryTerrain;
     }
 
     // Ghi de display() cua lop cha: them cot dia hinh

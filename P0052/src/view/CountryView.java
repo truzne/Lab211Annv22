@@ -10,8 +10,8 @@ public class CountryView {
 
     private CountryResponseDTO responseDTO;
 
-    public void setResponseDTO(CountryResponseDTO newResponseDTO) {
-        this.responseDTO = newResponseDTO;
+    public void setResponseDTO(CountryResponseDTO responseDTO) {
+        this.responseDTO = responseDTO;
     }
 
     // In thong bao (neu co) va bang quoc gia (neu co) ra man hinh

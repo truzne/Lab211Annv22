@@ -20,15 +20,15 @@ public class CountryResponseDTO {
         return message;
     }
 
-    public void setMessage(String newMessage) {
-        this.message = newMessage;
+    public void setMessage(String message) {
+        this.message = message;
     }
 
     public List<String> getCountryInfoList() {
         return countryInfoList;
     }
 
-    public void setCountryInfoList(List<String> newInfoList) {
-        this.countryInfoList = newInfoList;
+    public void setCountryInfoList(List<String> countryInfoList) {
+        this.countryInfoList = countryInfoList;
     }
 }
