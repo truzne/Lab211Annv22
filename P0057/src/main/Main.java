@@ -19,6 +19,14 @@ public final class Main {
 
     private static final Scanner SCANNER = new Scanner(System.in);
 
+    // Ham kiem tra mot chuoi nhap: tra ve gia tri hop le hoac nem Exception
+    @FunctionalInterface
+    private interface IChecker<T> {
+
+        // Kiem tra va doi chuoi nhap sang gia tri kieu T
+        T check(String input) throws Exception;
+    }
+
     // Ngan tao doi tuong vi lop chi chua ham static
     private Main() {
     }
@@ -68,36 +76,30 @@ public final class Main {
         return request;
     }
 
-    // Nhap chuoi khop regex, sai thi bao loi va nhap lai
-    private static String inputString(String prompt, String regex, String errorMessage) {
-        // Lap den khi nhap dung
+    // Lap in loi nhac va doc lai cho den khi hop le
+    private static <T> T inputUntilValid(String prompt, IChecker<T> checker) {
+        // Lap den khi checker khong nem loi
         while (true) {
             System.out.print(prompt);
 
-            // Kiem tra chuoi vua nhap
+            // Thu kiem tra chuoi vua nhap
             try {
-                return Validation.checkRegex(SCANNER.nextLine(), regex, errorMessage);
+                return checker.check(SCANNER.nextLine());
             } catch (Exception e) {
-                // Sai dinh dang -> in loi roi nhap lai
+                // Sai -> in loi roi nhap lai
                 System.out.println(e.getMessage());
             }
         }
     }
 
-    // Nhap so nguyen trong khoang [min, max], sai thi bao loi va nhap lai
-    private static int inputInt(String prompt, int min, int max) {
-        // Lap den khi nhap dung
-        while (true) {
-            System.out.print(prompt);
+    // Nhap chuoi khop regex
+    private static String inputString(String prompt, String regex, String errorMessage) {
+        return inputUntilValid(prompt, input -> Validation.checkRegex(input, regex, errorMessage));
+    }
 
-            // Kiem tra chuoi vua nhap
-            try {
-                return Validation.checkInt(SCANNER.nextLine(), min, max);
-            } catch (Exception e) {
-                // Khong phai so hoac ngoai khoang -> in loi roi nhap lai
-                System.out.println(e.getMessage());
-            }
-        }
+    // Nhap so nguyen trong khoang [min, max]
+    private static int inputInt(String prompt, int min, int max) {
+        return inputUntilValid(prompt, input -> Validation.checkInt(input, min, max));
     }
 
     // Doc user.dat, doi moi dong thanh mot RequestDTO (bo qua dong sai dinh dang)
