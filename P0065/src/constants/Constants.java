@@ -20,6 +20,14 @@ public final class Constants {
     public static final String YES = "Y";
     public static final String NO = "N";
 
+        // Lua chon menu
+    public static final int MENU_ADD = 1;
+    public static final int MENU_DISPLAY = 2;
+    public static final int MENU_EXIT = 3;
+
+    // Regex lua chon menu: chi nhan 1, 2 hoac 3
+    public static final String REGEX_MENU = "[1-3]";
+
     // Nguong xep loai theo diem trung binh: A > 7.5; 6 <= B <= 7.5; 4 <= C < 6; D < 4
     public static final double TYPE_A_MIN = 7.5;
     public static final double TYPE_B_MIN = 6.0;

@@ -49,20 +49,32 @@ public final class Validation {
         return mark;
     }
 
-    // Kiem tra lua chon Yes/No (khong phan biet hoa/thuong)
-    public static boolean checkYesNo(String input) throws Exception {
+    // // Kiem tra lua chon Yes/No (khong phan biet hoa/thuong)
+    // public static boolean checkYesNo(String input) throws Exception {
+    //     String value = (input == null) ? "" : input.trim();
+
+    //     // Y hoac y -> nhap tiep
+    //     if (value.equalsIgnoreCase(Constants.YES)) {
+    //         return true;
+    //     }
+
+    //     // N hoac n -> dung nhap
+    //     if (value.equalsIgnoreCase(Constants.NO)) {
+    //         return false;
+    //     }
+
+    //     throw new Exception(Message.ERROR_YES_NO);
+    // }
+
+        // Kiem tra lua chon menu la 1, 2 hoac 3
+    public static int checkChoice(String input) throws Exception {
         String value = (input == null) ? "" : input.trim();
 
-        // Y hoac y -> nhap tiep
-        if (value.equalsIgnoreCase(Constants.YES)) {
-            return true;
+        // Khong phai 1, 2, 3 -> bao loi
+        if (!value.matches(Constants.REGEX_MENU)) {
+            throw new Exception(Message.ERROR_CHOICE);
         }
 
-        // N hoac n -> dung nhap
-        if (value.equalsIgnoreCase(Constants.NO)) {
-            return false;
-        }
-
-        throw new Exception(Message.ERROR_YES_NO);
+        return Integer.parseInt(value);
     }
 }

@@ -1,22 +1,71 @@
 package service;
 
 import constants.Constants;
+import constants.Message;
 import constants.StudentType;
+import dto.StudentInfoDTO;
+import dto.StudentRequestDTO;
+import dto.StudentResponseDTO;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import model.Student;
+import repository.StudentRepository;
 
 /**
- * Tinh toan diem: tao hoc sinh, tinh diem trung binh, xep loai va thong ke %.
- * Chua 3 ham bat buoc cua de P0065 (createStudent, averageStudent, getPercentTypeStudent).
+ * Service chi chua nghiep vu hoc sinh: luu, tinh diem trung binh, xep loai va thong ke %.
+ * Chua 2 ham bat buoc cua de P0065 (averageStudent, getPercentTypeStudent);
+ * tao Student nam o StudentRepository.save.
  */
-public class MarkCalculation {
+public class StudentService {
 
-    // Chuc nang 1: tao doi tuong Student tu du lieu da nhap
-    public Student createStudent(String name, String classes, double maths,
-            double chemistry, double physics) {
-        return new Student(name, classes, maths, chemistry, physics);
+    private final StudentRepository studentRepository;
+
+    // Tao Service cung Repository cua no
+    public StudentService() {
+        this.studentRepository = new StudentRepository();
     }
+
+    // // Them hoc sinh: doi RequestDTO thanh Student roi luu
+    // public void addStudent(StudentRequestDTO request) {
+    //     Student student = createStudent(request.getName(), request.getClasses(),
+    //             request.getMaths(), request.getChemistry(), request.getPhysics());
+
+    //     studentRepository.save(student);
+    // }
+
+    // Them hoc sinh: chuyen RequestDTO xuong Repository de tao Student va luu
+    public void addStudent(StudentRequestDTO request) {
+        studentRepository.save(request);
+    }
+
+    // Xep loai tat ca hoc sinh va thong ke % theo loai
+    public StudentResponseDTO getClassifiedResult() {
+        StudentResponseDTO response = new StudentResponseDTO();
+        List<StudentInfoDTO> studentInfoList = new ArrayList<>();
+        List<Student> studentList = averageStudent(studentRepository.findAll());
+        
+
+        // Chua co hoc sinh -> chi tra ve thong bao danh sach rong
+        if (studentList.isEmpty()) {
+            response.setMessage(Message.EMPTY_LIST);
+            return response;
+        }
+        // Doi tung hoc sinh da xep loai sang StudentInfoDTO
+        for (Student student : studentList) {
+            studentInfoList.add(convertToInfo(student));
+        }
+
+        response.setStudentInfoList(studentInfoList);
+        response.setPercentMap(getPercentTypeStudent(studentList));
+        return response;
+    }
+
+    // // Chuc nang 1: tao doi tuong Student tu du lieu da nhap
+    // public Student createStudent(String name, String classes, double maths,
+    //         double chemistry, double physics) {
+    //     return new Student(name, classes, maths, chemistry, physics);
+    // }
 
     // Chuc nang 2: tinh diem trung binh va xep loai, gan ket qua len tung Student
     public List<Student> averageStudent(List<Student> studentList) {
@@ -82,5 +131,11 @@ public class MarkCalculation {
 
         // Con lai (duoi 4) -> loai D
         return StudentType.D;
+    }
+
+    // Doi Student (da xep loai) thanh StudentInfoDTO
+    private StudentInfoDTO convertToInfo(Student student) {
+        return new StudentInfoDTO(student.getName(), student.getClasses(),
+                student.getAverage(), student.getType().name());
     }
 }

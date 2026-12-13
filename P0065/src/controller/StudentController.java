@@ -20,11 +20,20 @@ public class StudentController {
         this.studentView = new StudentView();
     }
 
-    // Luong hien thi tieu de chuong trinh
-    public void displayTitle() {
+    // // Luong hien thi tieu de chuong trinh
+    // public void displayTitle() {
+    //     StudentResponseDTO response = new StudentResponseDTO();
+
+    //     response.setMessage(Message.TITLE);
+    //     studentView.setResponseDTO(response);
+    //     studentView.display();
+    // }
+
+    // Luong hien thi menu (kem tieu de chuong trinh)
+    public void displayMenu() {
         StudentResponseDTO response = new StudentResponseDTO();
 
-        response.setMessage(Message.TITLE);
+        response.setMessage(Message.MENU);
         studentView.setResponseDTO(response);
         studentView.display();
     }
